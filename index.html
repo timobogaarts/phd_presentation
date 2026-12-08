@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <meta name="author" content="Timo Bogaarts">
+  <meta name="dcterms.date" content="2026-12-09">
+  <title>Differentiable neutronics &amp; multidisciplinary analysis and optimisation</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-7ea36e8c2f9696e5f91dc703a671f63d.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Differentiable neutronics &amp; multidisciplinary analysis and optimisation</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Timo Bogaarts
+</div>
+</div>
+</div>
+
+  <p class="date">9 December 2026</p>
+</section>
+<section id="personal" class="slide level2 tight">
+<h2>Personal</h2>
+<div class="fragment">
+<ul>
+<li>Bachelor/master:
+<ul>
+<li>TU Eindhoven</li>
+<li>Applied Physics &amp; Nuclear Fusion</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Internship:
+<ul>
+<li>Tokamak Energy</li>
+<li>ECRH/scenario modeling</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Master thesis:
+<ul>
+<li>IPP Garching</li>
+<li>JOREK fast-particle development</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>PhD thesis:
+<ul>
+<li>TU Eindhoven</li>
+<li>Parametric stellarator geometry</li>
+<li>Differentiable neutronics</li>
+<li>Integrated design<br>
+</li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="internship-2021" class="slide level2">
+<h2>Internship (2021)</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Integrated modeling for ST40/future devices</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ul>
+<li>ASTRA ⇔ GENRAY / CQL3D coupling</li>
+<li>Create reference scenarios for ST40</li>
+</ul>
+</div>
+</div><div class="column" style="width:55%;">
+<div class="fragment" data-fragment-index="2">
+<p><img data-src="figures/genray_astra.png" style="width:100.0%"></p>
+</div>
+</div></div>
+</section>
+<section id="master-thesis-2022" class="slide level2">
+<h2>Master thesis (2022)</h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<ul>
+<li>Extended JOREK kinetic particles module for EP-physics</li>
+</ul>
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Full MHD and full-orbit EP</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ul>
+<li>Phase-space diagnostics (resonances)</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="3">
+<ul>
+<li>Applied to:
+<ul>
+<li>Toroidal Alfven Modes</li>
+<li>ASDEX-Upgrade discharge</li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column" style="width:65%;">
+<div class="r-stack fill">
+<div class="fragment fade-in-then-out" data-fragment-index="1">
+<p><span class="math display">\[
+\rho\left(\frac{\partial \mathbf{V}}{\partial t} + \mathbf{V}\cdot\nabla\mathbf{V}\right) + \nabla p - \mathbf{J}_t \times \mathbf{B} = -\underline{\left(\nabla\cdot\mathbf{\Pi}_h\right)_\perp}
+\]</span></p>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="2">
+<p><img data-src="figures/phase-space.png" height="620"></p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p><img data-src="figures/EPM_asdex.png" style="width:100.0%"></p>
+<div class="fragment" data-fragment-index="4">
+<p><img data-src="figures/aug_nled_experimental.png" height="430"></p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="phd-2022-2026integrated-design-an-optimisation-problem" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"><span class="fragment fade-out" data-fragment-index="4">PhD (2022-2026)</span><span class="fragment title-swap" data-fragment-index="4" data-id="t-prob">Integrated design: an optimisation problem</span></h2>
+<div class="over-video fragment fade-out" data-fragment-index="4">
+<ul>
+<li class="fragment" data-fragment-index="1">Overarching goal: enabling <em>efficient</em> stellarator reactor design
+  <ul>
+  <li class="fragment" data-fragment-index="2">Focus detailed design on promising areas of design space</li>
+  <li class="fragment" data-fragment-index="3">Reduced-fidelity integrated modeling to identify them </li>
+  </ul>
+</li>
+</ul>
+</div>
+<div class="fragment shrink" data-fragment-index="4">
+<div class="r-stack">
+  <video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/integrated_design.mp4"></video>
+</div>
+</div>
+<div class="fig-lab fragment" data-fragment-index="4" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab fragment" data-fragment-index="4" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+<div class="req-prob fragment" data-fragment-index="4" data-id="prob">
+<p><span class="req-tag">Design problem</span></p>
+<p><span class="math inline">\(\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0\)</span></p>
+</div>
+</section>
+<section id="integrated-design-an-optimisation-problem" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"><span data-id="t-prob">Integrated design: an optimisation problem</span></h2>
+<div class="req-prob" data-id="prob">
+<p><span class="req-tag">Design problem</span></p>
+<p><span class="math inline">\(\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0\)</span></p>
+</div>
+<div class="over-video ad-caps solve">
+<div class="ad-head">
+<p><span class="ad-lab">Method</span><span class="fragment" data-fragment-index="1"><span class="ad-pass">per iteration</span><span>total</span></span></p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<p><span class="ad-lab"><strong>Gradient-free</strong></span><span class="ad-pass">1 evaluation</span><span class="math inline">\(\approx n^{2.5}\)</span></p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><span class="ad-lab"><strong>Gradient-based</strong></span><span class="ad-pass"><span class="math inline">\(m \times n\)</span> Jacobian</span><span class="math inline">\(\approx\ ?\)</span></p>
+</div>
+<div class="fragment ad-sub" data-fragment-index="3">
+<p><span class="ad-lab">Finite differences</span><span class="ad-pass"><span class="math inline">\(n\)</span> passes</span><span class="math inline">\(\approx n^{1.7}\)</span></p>
+</div>
+<div class="fragment ad-sub" data-fragment-index="4">
+<p><span class="ad-lab">Forward mode (JVP)</span><span class="ad-pass"><span class="math inline">\(n\)</span> passes</span><span class="ad-note">as finite differences</span></p>
+</div>
+<div class="fragment ad-sub" data-fragment-index="5">
+<p><span class="ad-lab">Reverse mode (VJP)</span><span class="ad-pass"><span class="math inline">\(m + 1\)</span> passes</span><span class="math inline">\(\approx n^{0.8}\)</span></p>
+</div>
+</div>
+<div class="r-stack clip-down">
+<video class="fragment play-on-click" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/grad_free.mp4">
+</video>
+<video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/grad_setup.mp4">
+</video>
+<video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/grad_fd.mp4">
+</video>
+<video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/grad_jvp.mp4">
+</video>
+<video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/grad_vjp.mp4">
+</video>
+</div>
+<div class="ad-fig late fragment" data-fragment-index="1">
+  <img src="figures/gradient_comp_slide_1.svg" alt="Function evaluations vs number of design variables: gradient-free">
+  <img class="fragment" data-fragment-index="3" src="figures/gradient_comp_slide_2.svg" alt="Function evaluations vs number of design variables: gradient-free and finite differences">
+  <img class="fragment" data-fragment-index="5" src="figures/gradient_comp_slide.svg" alt="Function evaluations vs number of design variables: gradient-free, finite differences, AD (reverse mode); the gap between finite differences and AD marked as forward vs reverse mode">
+</div>
+<div class="ad-concl tbox fragment" data-fragment-index="6">
+<p>Design: <span class="math inline">\(n \gg m\)</span> → prefer reverse mode</p>
+<p><strong>Requirement</strong>: every function defines its VJP!</p>
+</div>
+</section>
+<section id="requirements-for-integrated-design" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Requirements for integrated design</h2>
+<div class="shrink shrunk">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video class="fragment" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/integrated_schema.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/integrated_models.mp4"></video>
+  <video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/integrated_integration.mp4"></video>
+  <video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/integrated_all.mp4"></video>
+</div>
+</div>
+<div class="fig-lab" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+<div class="req-prob" data-id="prob">
+<p><span class="req-tag">Design problem</span></p>
+<p><span class="math inline">\(\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0\)</span></p>
+</div>
+<div class="req-list">
+<p><span class="req-tag fragment" data-fragment-index="1">Components</span></p>
+<div class="fragment c-schema" data-fragment-index="1">
+<p><strong>1 · Schema &amp; parametrisation</strong> <span class="part-tag">Part I</span></p>
+</div>
+<div class="fragment c-models" data-fragment-index="2">
+<p><strong>2 · Models</strong> <span class="part-tag">Part II</span></p>
+</div>
+<div class="fragment c-integration" data-fragment-index="3">
+<p><strong>3 · Integration</strong> <span class="part-tag">Part III</span></p>
+</div>
+</div>
+<div class="req-cross">
+<p><span class="req-tag fragment" data-fragment-index="4">Requirements</span></p>
+<div class="fragment" data-fragment-index="4">
+<p><strong>Efficiently differentiable</strong></p>
+</div>
+<div class="fragment" data-fragment-index="5">
+<p><strong>Medium fidelity</strong></p>
+</div>
+<div class="fragment" data-fragment-index="6">
+<p><strong>Flexible</strong></p>
+</div>
+</div>
+</section>
+<section>
+<section id="part-i-parametric-stellarator-geometry" class="title-slide slide level1 center">
+<h1>Part I — Parametric Stellarator geometry</h1>
+<div class="fragment" data-fragment-index="1">
+
+</div>
+</section>
+<section id="jax-sbgeom" class="slide level2">
+<h2>jax-sbgeom</h2>
+<div class="over-video geo-head">
+<ul>
+<li>Differentiable parametric stellarator geometry in JAX, with volume/surface structured meshes</li>
+</ul>
+</div>
+<div class="geo-steps">
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Fourier representation &amp; offset surfaces:</li>
+</ul>
+<p><span class="math inline">\(R = \sum_{mn} R_{mn} \cos(m\theta - n N_{fp} \varphi)\)</span></p>
+<p><span class="math inline">\(Z = \sum_{mn} Z_{mn} \sin(m\theta - n N_{fp} \varphi)\)</span></p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><span class="math inline">\(\mathbf{r}_i(\theta, \varphi) = \mathbf{r}_{\text{LCFS}}(\theta, \varphi) + d_i(\theta, \varphi)\, \hat{\mathbf{n}}(\theta, \varphi)\)</span></p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<ul>
+<li>Finite size coils through flexible frames</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="4">
+<p><span class="math inline">\(\mathbf{r}(s, u, v) = \mathbf{r}_c(s) + u\, \mathbf{e}_1(s) + v\, \mathbf{e}_2(s)\)</span></p>
+</div>
+<div class="fragment" data-fragment-index="5">
+<ul>
+<li>Coil winding surface through the coils; ray tracing along <span class="math inline">\(\hat{\mathbf{n}}\)</span> gives the space <span class="math inline">\(d_{\text{cws}}(\theta, \varphi)\)</span></li>
+</ul>
+</div>
+</div>
+<div class="r-stack">
+<video class="fragment" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/geometry_plasma.mp4">
+</video>
+<video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/geometry_layers.mp4">
+</video>
+<video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/geometry_coils.mp4">
+</video>
+<video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/geometry_frames.mp4">
+</video>
+<video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/geometry_cws.mp4">
+</video>
+</div>
+</section>
+<section id="jax-sbgeom-in-code" class="slide level2">
+<h2>jax-sbgeom in code</h2>
+<div class="sbg-code sbg-small">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a>plasma <span class="op">=</span> FluxSurfaceNormalExtendedNoPhi.from_hdf5(<span class="st">"helias5.h5"</span>)             <span class="co"># VMEC Fourier surface</span></span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Blanket(eqx.Module):</span>
+<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>    plasma : FluxSurfaceNormalExtendedNoPhi</span>
+<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a>    c_bz   : jnp.ndarray                       <span class="co"># breeding zone thickness: (10, 10) periodic B-spline coefficients</span></span>
+<span id="cb1-6"><a href="" aria-hidden="true" tabindex="-1"></a>    d      : jnp.ndarray                       <span class="co"># first wall, shield, vessel thickness (m)</span></span>
+<span id="cb1-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> surface(<span class="va">self</span>):                         <span class="co"># the layers' outer sides at s = 2, 3, 4, 5</span></span>
+<span id="cb1-9"><a href="" aria-hidden="true" tabindex="-1"></a>        bz <span class="op">=</span> periodic_bspline_2d_vec(theta, phi, <span class="va">self</span>.c_bz, <span class="dv">3</span>, <span class="dv">3</span>, period_phi<span class="op">=</span><span class="dv">2</span> <span class="op">*</span> jnp.pi <span class="op">/</span> <span class="va">self</span>.plasma.nfp)</span>
+<span id="cb1-10"><a href="" aria-hidden="true" tabindex="-1"></a>        t  <span class="op">=</span> jnp.stack(jnp.broadcast_arrays(<span class="va">self</span>.d[<span class="dv">0</span>], bz, <span class="va">self</span>.d[<span class="dv">1</span>], <span class="va">self</span>.d[<span class="dv">2</span>]))          <span class="co"># thickness of each layer</span></span>
+<span id="cb1-11"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> FluxSurfaceExtendedDistanceMatrix(<span class="va">self</span>.plasma, jnp.cumsum(t, axis<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb1-12"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> breeding_zone_volume(blanket):</span>
+<span id="cb1-14"><a href="" aria-hidden="true" tabindex="-1"></a>    mesh <span class="op">=</span> mesh_tetrahedra(blanket.surface(), jnp.array([<span class="fl">2.0</span>, <span class="fl">3.0</span>]), ToroidalExtent.full_module(blanket.plasma), <span class="dv">40</span>, <span class="dv">60</span>)</span>
+<span id="cb1-15"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> blanket.plasma.nfp <span class="op">*</span> volume_of_mesh(<span class="op">*</span>mesh)</span>
+<span id="cb1-16"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="" aria-hidden="true" tabindex="-1"></a>blanket <span class="op">=</span> Blanket(plasma, c_bz<span class="op">=</span>jnp.full((<span class="dv">10</span>, <span class="dv">10</span>), <span class="fl">0.5</span>, dtype<span class="op">=</span><span class="bu">float</span>), d<span class="op">=</span>jnp.array([<span class="fl">0.1</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>]))</span>
+<span id="cb1-18"><a href="" aria-hidden="true" tabindex="-1"></a>grads   <span class="op">=</span> eqx.filter_grad(breeding_zone_volume)(blanket)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="sbg-grad fragment" data-fragment-index="1">
+<div class="sbg-pair">
+<pre><span class="t">Blanket</span>(
+  plasma=<span class="t">FluxSurfaceNormalExtendedNoPhi</span>(
+    data=<span class="t">FluxSurfaceData</span>(Rmnc=<span class="d">f64[401,288]</span>, Zmns=<span class="d">f64[401,288]</span>),
+    modes=<span class="t">FluxSurfaceModes</span>(mpol_vector=<span class="n">None</span>, ntor_vector=<span class="n">None</span>),
+    settings=<span class="t">FluxSurfaceSettings</span>(mpol=<span class="n">None</span>, ntor=<span class="n">None</span>, nfp=<span class="n">None</span>)
+  ),
+  c_bz=<span class="d">f64[10,10]</span>,
+  d=<span class="d">f64[3]</span>
+)</pre>
+<pre><span class="n">&gt;&gt;&gt;</span> grads.d
+Array([<span class="d">425.8</span>,   <span class="d">0.</span> ,   <span class="d">0.</span> ])
+<span class="n">&gt;&gt;&gt;</span> grads.c_bz
+Array([[29.7, 29. , 26.6, 24.5, 24.1, 24.2, 23.5, 25. , 27.4, 29.3],
+       [31.6, 32.9, 31.6, 28.7, 25.4, 24.5, 25. , 24.5, 25.4, 28.7],
+       [26.6, 29. , 29.7, 29.3, 27.4, 25. , 23.5, 24.2, 24.1, 24.5],
+       [23.8, 24.2, 24.7, 25.4, 25.5, 25.1, 23.4, 22.1, 22.5, 23.6],
+       [24. , 24.1, 22.4, 21.5, 21.8, 23. , 24. , 24. , 22.9, 23. ],
+       [24.3, 24.7, 23.7, 21.5, 19.5, 19.3, 20.6, 22.8, 23.9, 24.3],
+       [24.4, 24.7, 24.4, 23.8, 21.9, 19.7, 18.7, 19.7, 21.9, 23.8],
+       [23.7, 24.7, 24.3, 24.3, 23.9, 22.8, 20.6, 19.3, 19.5, 21.5],
+       [22.4, 24.1, 24. , 23. , 22.9, 24. , 24. , 23. , 21.8, 21.5],
+       [24.7, 24.2, 23.8, 23.6, 22.5, 22.1, 23.4, 25.1, 25.5, 25.4]])</pre>
+</div>
+</div>
+</section>
+<section id="any-parametrisation-a-reactor" class="slide level2">
+<h2>Any parametrisation → a reactor</h2>
+<div class="sbg-flow">
+<pre><span class="t">Stellarator</span>(
+  plasma=<span class="t">FluxSurfaceNormalExtendedNoPhi</span>(
+    data=<span class="t">FluxSurfaceData</span>(Rmnc=<span class="d">f64[401,288]</span>, Zmns=<span class="d">f64[401,288]</span>),
+    modes=<span class="t">FluxSurfaceModes</span>(mpol_vector=<span class="s">i64[288]</span>, ntor_vector=<span class="s">i64[288]</span>),
+    settings=<span class="t">FluxSurfaceSettings</span>(mpol=<span class="s">11</span>, ntor=<span class="s">12</span>, nfp=<span class="s">5</span>)
+  ),
+  blanket=<span class="t">Blanket</span>(c_bz=<span class="d">f64[10,10]</span>, d=<span class="d">f64[3]</span>),
+  coils=<span class="t">FiniteSizeCoilSet</span>(
+    coils=<span class="t">FiniteSizeCoil</span>(
+      coil=<span class="t">FourierCoil</span>(fourier_cos=<span class="d">f64[50,50,3]</span>, fourier_sin=<span class="d">f64[50,50,3]</span>, centre_i=<span class="d">f64[50,3]</span>),
+      finite_size_method=<span class="t">RotationMinimizedFrame</span>(radial_vectors_i=<span class="d">f64[50,100,3]</span>)
+    )
+  )
+)</pre>
+<div class="sbg-arrow">
+<p>jax-sbgeom</p>
+</div>
+<p><img data-src="figures/geometry_mesh.png"></p>
+</div>
+</section>
+<section id="part-i-conclusions" class="slide level2 hl-schema">
+<h2>Part I: Conclusions</h2>
+<div class="shrink shrunk">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video data-autoplay="" muted="" playsinline="" preload="auto" src="videos/integrated_schema.mp4"></video>
+</div>
+</div>
+<div class="fig-lab" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+<div class="req-prob">
+<p><span class="req-tag">Design problem</span></p>
+<p><span class="math inline">\(\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0\)</span></p>
+</div>
+<div class="req-list">
+<p><span class="req-tag">Components</span></p>
+<div class="c-done">
+<p><strong>1 · Schema &amp; parametrisation</strong> <span class="part-tag">Part I</span> <span class="req-check partly">~</span></p>
+</div>
+<div class="c-todo">
+<p><strong>2 · Models</strong> <span class="part-tag">Part II</span></p>
+</div>
+<div class="c-todo">
+<p><strong>3 · Integration</strong> <span class="part-tag">Part III</span></p>
+</div>
+</div>
+<div class="req-cross">
+<p><span class="req-tag">Requirements</span></p>
+<div class="req-item">
+<p><strong>Efficiently differentiable <span class="req-check fragment" data-fragment-index="1">✓</span></strong> <span class="req-note fragment" data-fragment-index="1">– fully JAX</span></p>
+</div>
+<div class="req-item">
+<p><strong>Medium fidelity <span class="req-check partly fragment" data-fragment-index="3">~</span></strong> <span class="req-note fragment" data-fragment-index="3">– e.g.&nbsp;no ports / supports</span></p>
+</div>
+<div class="req-item">
+<p><strong>Flexible <span class="req-check fragment" data-fragment-index="2">✓</span></strong> <span class="req-note fragment" data-fragment-index="2">– arbitrary parameters</span></p>
+</div>
+</div>
+</section>
+<section id="part-ii-models-neutronics" class="slide level2">
+<h2>Part II – models: neutronics</h2>
+<div class="nt-bullets">
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Stochastic:
+<ul>
+<li>Computationally intensive</li>
+<li>Not differentiable</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ul>
+<li>Analytical formulas:
+<ul>
+<li>Not accurate enough</li>
+</ul></li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="3">
+<ul>
+<li>=&gt; Develop new model</li>
+</ul>
+</div>
+</div>
+<div class="r-stack">
+<video class="fragment" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/tradeoff_mc.mp4">
+</video>
+<video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/tradeoff_analytic.mp4">
+</video>
+<video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/tradeoff_goal.mp4">
+</video>
+</div>
+</section>
+<section id="discretising-the-transport-equation" class="slide level2">
+<h2>Discretising the transport equation</h2>
+<div class="r-stack">
+<video data-autoplay="" muted="" playsinline="" preload="auto" src="videos/disc_cont.mp4">
+</video>
+<video class="fragment" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/disc_energy.mp4">
+</video>
+<video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/disc_harmonics.mp4">
+</video>
+<video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/disc_colloc.mp4">
+</video>
+<video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/disc_quad.mp4">
+</video>
+<video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/disc_ops.mp4">
+</video>
+<video class="fragment" data-fragment-index="6" muted="" playsinline="" preload="auto" src="videos/disc_space.mp4">
+</video>
+</div>
+</section>
+<section id="solving-109-unknowns" class="slide level2">
+<h2>Solving <span class="math inline">\(10^9\)</span> unknowns</h2>
+<div class="r-stack">
+<video data-autoplay="" muted="" playsinline="" preload="auto" src="videos/solve_load.mp4">
+</video>
+<video class="fragment" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/solve_free.mp4">
+</video>
+<video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/solve_slow.mp4">
+</video>
+<video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/solve_pre.mp4">
+</video>
+<video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/solve_sweep.mp4">
+</video>
+<video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/solve_vjp.mp4">
+</video>
+<video class="fragment" data-fragment-index="6" muted="" playsinline="" preload="auto" src="videos/solve_grad.mp4">
+</video>
+</div>
+</section>
+<section id="jax-sbgeom-jax-sn-in-code" class="slide level2">
+<h2>jax-sbgeom → jax-sn in code</h2>
+<div class="sbg-code sbg-chain">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers="|14-16|18-24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a>plasma <span class="op">=</span> FluxSurfaceNormalExtendedNoPhi.from_hdf5(<span class="st">"helias5.h5"</span>)             <span class="co"># VMEC Fourier surface</span></span>
+<span id="cb2-2"><a href="" aria-label="2"></a></span>
+<span id="cb2-3"><a href="" aria-label="3"></a><span class="kw">class</span> Blanket(eqx.Module):</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>    plasma : FluxSurfaceNormalExtendedNoPhi</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>    c_bz   : jnp.ndarray                       <span class="co"># breeding zone thickness: (10, 10) periodic B-spline coefficients</span></span>
+<span id="cb2-6"><a href="" aria-label="6"></a>    d      : jnp.ndarray                       <span class="co"># first wall, shield, vessel thickness (m)</span></span>
+<span id="cb2-7"><a href="" aria-label="7"></a></span>
+<span id="cb2-8"><a href="" aria-label="8"></a>    <span class="kw">def</span> surface(<span class="va">self</span>):                         <span class="co"># the layers' outer sides at s = 2, 3, 4, 5</span></span>
+<span id="cb2-9"><a href="" aria-label="9"></a>        bz <span class="op">=</span> periodic_bspline_2d_vec(theta, phi, <span class="va">self</span>.c_bz, <span class="dv">3</span>, <span class="dv">3</span>, period_phi<span class="op">=</span><span class="dv">2</span> <span class="op">*</span> jnp.pi <span class="op">/</span> <span class="va">self</span>.plasma.nfp)</span>
+<span id="cb2-10"><a href="" aria-label="10"></a>        t  <span class="op">=</span> jnp.stack(jnp.broadcast_arrays(<span class="va">self</span>.d[<span class="dv">0</span>], bz, <span class="va">self</span>.d[<span class="dv">1</span>], <span class="va">self</span>.d[<span class="dv">2</span>]))          <span class="co"># thickness of each layer</span></span>
+<span id="cb2-11"><a href="" aria-label="11"></a>        <span class="cf">return</span> FluxSurfaceExtendedDistanceMatrix(<span class="va">self</span>.plasma, jnp.cumsum(t, axis<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb2-12"><a href="" aria-label="12"></a></span>
+<span id="cb2-13"><a href="" aria-label="13"></a>blanket <span class="op">=</span> Blanket(plasma, c_bz<span class="op">=</span>jnp.full((<span class="dv">10</span>, <span class="dv">10</span>), <span class="fl">0.5</span>, dtype<span class="op">=</span><span class="bu">float</span>), d<span class="op">=</span>jnp.array([<span class="fl">0.1</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>]))</span>
+<span id="cb2-14"><a href="" aria-label="14"></a>vertices, connectivity <span class="op">=</span> mesh_tetrahedra(blanket.surface(), s_layers, extent, <span class="dv">40</span>, <span class="dv">60</span>)       <span class="co"># jax-sbgeom</span></span>
+<span id="cb2-15"><a href="" aria-label="15"></a>builder <span class="op">=</span> MultiGroupBuilder(vertices, connectivity, BasixLagrangianSimplex(degree<span class="op">=</span><span class="dv">1</span>, dimension<span class="op">=</span><span class="dv">3</span>),  <span class="co"># jax-sn</span></span>
+<span id="cb2-16"><a href="" aria-label="16"></a>                            cross_sections, create_tn_quadrature_set(<span class="dv">3</span>), strategy)</span>
+<span id="cb2-17"><a href="" aria-label="17"></a></span>
+<span id="cb2-18"><a href="" aria-label="18"></a><span class="kw">def</span> tritium_breeding(blanket):</span>
+<span id="cb2-19"><a href="" aria-label="19"></a>    vertices, _ <span class="op">=</span> mesh_tetrahedra(blanket.surface(), s_layers, extent, <span class="dv">40</span>, <span class="dv">60</span>)   <span class="co"># same mesh, vertices moved</span></span>
+<span id="cb2-20"><a href="" aria-label="20"></a>    mgop <span class="op">=</span> builder.updated(vertices<span class="op">=</span>vertices).multi_group_operator              <span class="co"># operators on the new mesh</span></span>
+<span id="cb2-21"><a href="" aria-label="21"></a>    psi  <span class="op">=</span> solve_multigroup_operator_rhs(mgop, source, solver, chain).value      <span class="co"># matrix-free: sweeps</span></span>
+<span id="cb2-22"><a href="" aria-label="22"></a>    <span class="cf">return</span> tritium_breeding_ratio(psi, mgop)</span>
+<span id="cb2-23"><a href="" aria-label="23"></a></span>
+<span id="cb2-24"><a href="" aria-label="24"></a>grads <span class="op">=</span> eqx.filter_grad(tritium_breeding)(blanket)                              <span class="co"># one extra solve: reversed sweeps</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="benchmark-helias5" class="slide level2">
+<h2>Benchmark: HELIAS5</h2>
+<div class="bench-wide">
+<p><img data-src="figures/thesis/fig_8_tor_pol_flux.png"></p>
+<p><span class="bench-lab" style="left: 30px">jax-sn</span> <span class="bench-lab" style="left: 900px">OpenMC</span></p>
+</div>
+<div class="bench-stats fragment" data-fragment-index="1">
+<p><span class="lead">difference to OpenMC</span> <span class="stat"><span class="num">0.2 %</span> tritium breeding</span> <span class="stat"><span class="num">10 %</span> edge fast flux <span class="note">(OpenMC noise: 7 %)</span></span></p>
+</div>
+</section>
+<section id="benchmark-squid" class="slide level2">
+<h2>Benchmark: SQuID</h2>
+<div class="bench-left">
+<p><img data-src="figures/thesis/fig_16_squid_3d_coil_flux.png"></p>
+</div>
+<div class="bench-right fragment" data-fragment-index="1">
+<p><img data-src="figures/squid_coils_36.svg"></p>
+</div>
+<div class="bench-stats fragment" data-fragment-index="1">
+<p><span class="lead">difference to OpenMC</span> <span class="stat"><span class="num">0.1 %</span> tritium breeding</span> <span class="stat"><span class="num">11–14 %</span> edge fast flux</span></p>
+</div>
+</section>
+<section id="cost-comparison-to-monte-carlo" class="slide level2">
+<h2>Cost &amp; comparison to Monte-Carlo</h2>
+<div class="cost-text fragment" data-fragment-index="1">
+<p><span class="req-tag">Layered blanket, ~10⁶ elements</span></p>
+<ul>
+<li><strong>Compute:</strong> ~minutes on one GPU</li>
+<li><strong>Memory:</strong> tens of GB</li>
+<li><strong>Gradient:</strong> one more solve, for any number of design variables</li>
+</ul>
+</div>
+<div class="cost-mc fragment" data-fragment-index="2">
+<p><span class="req-tag">SQuID on the same CPUs</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">jax-sn</th>
+<th style="text-align: right;">OpenMC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Compute</td>
+<td style="text-align: right;"><strong>23 CPU-h</strong></td>
+<td style="text-align: right;">720 CPU-h</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Memory</td>
+<td style="text-align: right;">50 GB</td>
+<td style="text-align: right;"><strong>1.2 GB</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gradient</td>
+<td style="text-align: right;"><strong>+1 solve</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mc-cmp">
+<p><span class="req-tag fragment" data-fragment-index="3">Compared to Monte Carlo</span></p>
+<div class="mc-row worse fragment" data-fragment-index="3">
+<p><span class="mc-mark">−</span> <span class="what">Accuracy</span> <span class="why">lower by construction: energy, angle and space are discretised</span></p>
+</div>
+<div class="mc-row mixed fragment" data-fragment-index="4">
+<p><span class="mc-mark">±</span> <span class="what">Cost</span> <span class="why">lower today, but GPU Monte Carlo and automated variance reduction are catching up; more memory</span></p>
+</div>
+<div class="mc-row better fragment" data-fragment-index="5">
+<p><span class="mc-mark">+</span> <span class="what">Gradients</span> <span class="why">one extra solve for any number of parameters; not on the horizon for Monte Carlo</span></p>
+</div>
+</div>
+<div class="cost-when fragment" data-fragment-index="6">
+<div class="when-cards">
+<div class="when-card yes">
+<p><strong>Deterministic</strong></p>
+<p>for analyses that need gradients (optimisation, UQ)</p>
+</div>
+<div class="when-card no">
+<p><strong>Monte Carlo</strong></p>
+<p>for straight analysis</p>
+</div>
+</div>
+</div>
+</section>
+<section id="gradient-based-blanket-design-optimisation" class="slide level2">
+<h2>Gradient-based blanket design optimisation</h2>
+<div class="opt-prob">
+<p><span class="math inline">\(\min_{\boldsymbol\theta}\; \big\| d(\boldsymbol\theta) / d_\text{available} \big\|_p \quad \text{s.t.} \quad \text{TBR} \ge 1.2, \;\; \phi_\text{fast} \le 10^{14}\,\text{m}^{-2}\text{s}^{-1}\)</span></p>
+</div>
+<div class="opt-figs r-stack">
+  <img class="fragment fade-out" data-fragment-index="1" src="figures/thesis/fig_7_available_space.png" alt="">
+  <video class="fragment fade-in-then-out" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/blanket_thickness.mp4"></video>
+  <img class="fragment fade-in-then-out tall" data-fragment-index="2" src="figures/blanket_zoom.svg" alt="">
+  <img class="fragment" data-fragment-index="3" src="figures/thesis/fig_9_fast_flux.png" alt="">
+</div>
+<div class="opt-stats r-stack">
+<div class="opt-param fragment fade-out" data-fragment-index="1">
+<p><span class="req-tag">Parametrised</span> breeding-zone and shield thickness as periodic B-splines: <span class="hl">200</span> parameters, <span class="hl">1 + 2</span> solves per gradient step</p>
+</div>
+<div class="bench-stats fragment" data-fragment-index="3">
+<p><span class="lead">OpenMC check</span> <span class="stat"><span class="num">1.200</span> TBR (target 1.2)</span> <span class="stat"><span class="num">≤ 20 %</span> above the fast-flux limit</span> <span class="stat"><span class="num">−13 cm</span> where space is tightest</span></p>
+</div>
+</div>
+</section>
+<section id="part-ii-conclusions" class="slide level2 hl-models">
+<h2>Part II: Conclusions</h2>
+<div class="shrink shrunk">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video data-autoplay="" muted="" playsinline="" preload="auto" src="videos/integrated_models.mp4"></video>
+</div>
+</div>
+<div class="fig-lab" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+<div class="req-prob">
+<p><span class="req-tag">Design problem</span></p>
+<p><span class="math inline">\(\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0\)</span></p>
+</div>
+<div class="req-list">
+<p><span class="req-tag">Components</span></p>
+<div class="c-done">
+<p><strong>1 · Schema &amp; parametrisation</strong> <span class="part-tag">Part I</span> <span class="req-check partly">~</span></p>
+</div>
+<div class="c-done">
+<p><strong>2 · Neutronics</strong> <span class="part-tag">Part II</span> <span class="req-check partly">~</span></p>
+</div>
+<div class="c-todo">
+<p><strong>3 · Integration</strong> <span class="part-tag">Part III</span></p>
+</div>
+</div>
+<div class="req-cross">
+<p><span class="req-tag">Requirements</span></p>
+<div class="req-item">
+<p><strong>Efficiently differentiable <span class="req-check fragment" data-fragment-index="1">✓</span></strong> <span class="req-note fragment" data-fragment-index="1">– one extra solve per gradient</span></p>
+</div>
+<div class="req-item">
+<p><strong>Medium fidelity <span class="req-check partly fragment" data-fragment-index="2">~</span></strong> <span class="req-note fragment" data-fragment-index="2">– only validated on layered blankets</span></p>
+</div>
+<div class="req-item">
+<p><strong>Flexible <span class="req-check fragment" data-fragment-index="3">✓</span></strong> <span class="req-note fragment" data-fragment-index="3">– unstructured meshes</span></p>
+</div>
+</div>
+</section></section>
+<section>
+<section id="part-iii-integration" class="title-slide slide level1 center" data-background-color="white">
+<h1>Part III — Integration</h1>
+
+</section>
+<section id="integrated-analysis" class="slide level2">
+<h2>Integrated analysis</h2>
+<div class="fragment shrink p3-shrink" data-fragment-index="3">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video class="fragment" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/dep_open.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/need_models.mp4"></video>
+  <video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/need_pb.mp4"></video>
+</div>
+</div>
+<div class="p3-proc-code p3-code">
+<div class="fragment" data-fragment-index="3">
+<div class="p3-cardlab">one loop <span class="p3-mark partly">flexible ~</span> <span class="p3-mark no">efficient ✗</span></div>
+<pre><span class="kw">def</span> <span class="fu">F</span>(theta):
+    s.theta = theta
+<span class="p3-loop">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fu">range</span>(<span class="st">10</span>):                  </span>
+<span class="p3-loop">        <span class="fu">geometry</span>(s); <span class="fu">current</span>(s); <span class="fu">mhd</span>(s); <span class="fu">bootstrap</span>(s)</span>
+<span class="p3-loop">        <span class="fu">fusion</span>(s); <span class="fu">wall_load</span>(s); <span class="fu">shield</span>(s); <span class="fu">magnet</span>(s); <span class="fu">cost</span>(s)</span>
+<span class="p3-new ok"><span class="p3-loop">        <span class="fu">power_balance</span>(s)                        </span>
+</span><span class="p3-loop">        <span class="kw">if</span> <span class="co">nothing changed</span>: <span class="kw">return</span> s.f, s.g     </span>
+    <span class="kw">raise</span> <span class="fu">RuntimeError</span>(<span class="st">"not converged"</span>)</pre>
+</div>
+<div class="fragment" data-fragment-index="4">
+<div class="p3-cardlab">chosen by hand <span class="p3-mark no">flexible ✗</span> <span class="p3-mark partly">efficient ~</span></div>
+<pre class="p3-b1"><span class="kw">def</span> <span class="fu">F</span>(theta):
+    s.theta = theta
+    <span class="fu">geometry</span>(s)
+<span class="p3-loop">    <span class="kw">while</span> <span class="kw">not</span> <span class="fu">converged</span>(s):    <span class="co"># known by hand</span></span>
+<span class="p3-loop">        <span class="fu">current</span>(s); <span class="fu">mhd</span>(s); <span class="fu">bootstrap</span>(s)    </span>
+<span class="p3-new bad">    <span class="fu">power_balance</span>(s)          <span class="co"># where? does the loop grow?</span>
+</span>    <span class="fu">fusion</span>(s); <span class="fu">wall_load</span>(s); <span class="fu">shield</span>(s); <span class="fu">magnet</span>(s); <span class="fu">cost</span>(s)
+    <span class="kw">return</span> s.f, s.g</pre>
+<pre class="p3-b2"><span class="kw">def</span> <span class="fu">F</span>(theta):
+    s.theta = theta
+    <span class="fu">geometry</span>(s)
+<span class="p3-loop">    <span class="kw">while</span> <span class="kw">not</span> <span class="fu">converged</span>(s):    <span class="co"># grown by hand</span></span>
+<span class="p3-loop">        <span class="fu">current</span>(s); <span class="fu">mhd</span>(s); <span class="fu">bootstrap</span>(s)    </span>
+<span class="p3-loop p3-grow">        <span class="fu">fusion</span>(s); <span class="fu">power_balance</span>(s)        </span>
+    <span class="fu">wall_load</span>(s); <span class="fu">shield</span>(s); <span class="fu">magnet</span>(s); <span class="fu">cost</span>(s)
+    <span class="kw">return</span> s.f, s.g</pre>
+</div>
+</div>
+<span class="fragment p3-st5" data-fragment-index="5"></span>
+<span class="fragment p3-st6" data-fragment-index="6"></span>
+<div class="over-video p3-ov p3-req">
+<p><span class="fragment" data-fragment-index="1"><span class="p3-tag">Required</span> <span class="math inline">\(\class{p3-F}{F}(\boldsymbol\theta) = (f, g)\)</span></span></p>
+<p><span class="fragment" data-fragment-index="2"><span class="p3-tag">Given</span> separate models</span></p>
+</div>
+<div class="p3-concl tbox fragment" data-fragment-index="7">
+<p><strong>Coordinating models by hand does not scale</strong></p>
+</div>
+</section>
+<section id="multidisciplinary-design-analysis-and-optimisation" class="slide level2">
+<h2>Multidisciplinary Design Analysis and Optimisation</h2>
+<div class="p3-mdao">
+<p>A whole field for design optimisation (aerospace):</p>
+<ul>
+<li>Explicit model dependencies &amp; visualizations thereof</li>
+<li>Architectures: how to resolve inter-model dependencies inside an optimiser</li>
+<li>Frameworks for gradient-based design optimisation: OpenMDAO (NASA), GEMSEO (IRT), KADMOS (TU Delft)</li>
+<li>Fusion has not used these techniques</li>
+</ul>
+</div>
+<table class="p3-sota fragment caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Flexible (coordination)</th>
+<th data-quarto-table-cell-role="th">Flexible (architectures)</th>
+<th data-quarto-table-cell-role="th">Gradients</th>
+<th data-quarto-table-cell-role="th">Efficient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">OpenMDAO</th>
+<td class="n">✗</td>
+<td class="p">~<span class="small">by hand</span></td>
+<td class="y">✓</td>
+<td class="p">~<span class="small">Python orchestration</span></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GEMSEO</th>
+<td class="y">✓</td>
+<td class="p">~<span class="small">presets</span></td>
+<td class="y">✓</td>
+<td class="p">~<span class="small">Python orchestration</span></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">AGILE / KADMOS</th>
+<td class="y">✓</td>
+<td class="p">~<span class="small">presets</span></td>
+<td class="p">~<span class="small">via execution layer</span></td>
+<td class="n">✗<span class="small">file-based</span></td>
+</tr>
+</tbody>
+</table>
+<div class="p3-cottax tbox blue fragment">
+<p><img data-src="figures/logos/cottax-logo.svg" class="p3-cottax-logo"> <span class="p3-cottax-txt">Models as pure functions → graph and graph operations → compiled to JAX</span></p>
+</div>
+</section>
+<section id="pure-functions" class="slide level2">
+<h2>Pure functions</h2>
+<div class="r-stack">
+  <video class="fragment play-on-click" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/io_declare.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/io_connect.mp4"></video>
+  <video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/io_arrange.mp4"></video>
+  <video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/io_graph.mp4"></video>
+  <video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/io_n2.mp4"></video>
+  <video class="fragment" data-fragment-index="6" muted="" playsinline="" preload="auto" src="videos/io_scc.mp4"></video>
+</div>
+<div class="p3-arch-code p3-decl-code fragment" data-fragment-index="1">
+<pre><span class="new"><span class="fn">@function</span>("I_p")</span>            <span class="c"># what it writes</span>
+<span class="k">def</span> <span class="md">Current</span>(<span class="new">I_cd, f_bs</span>):    <span class="c"># what it reads</span>
+    <span class="k">return</span> I_cd / (1 - f_bs)</pre>
+</div>
+</section>
+<section id="architectures" class="slide level2">
+<h2>Architectures</h2>
+<div class="r-stack">
+  <video class="fragment play-on-click" data-fragment-index="1" muted="" playsinline="" preload="auto" src="videos/rec_cut.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted="" playsinline="" preload="auto" src="videos/rec_mdf.mp4"></video>
+  <video class="fragment" data-fragment-index="3" muted="" playsinline="" preload="auto" src="videos/rec_dup.mp4"></video>
+  <video class="fragment" data-fragment-index="4" muted="" playsinline="" preload="auto" src="videos/rec_j.mp4"></video>
+  <video class="fragment" data-fragment-index="5" muted="" playsinline="" preload="auto" src="videos/rec_remove.mp4"></video>
+  <video class="fragment" data-fragment-index="6" muted="" playsinline="" preload="auto" src="videos/rec_rate.mp4"></video>
+</div>
+<div class="p3-arch-code">
+<pre class="fragment fade-in-then-out" data-fragment-index="1">declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span>)
+study    = declared + <span class="new"><span class="fn">mda</span>()</span>             <span class="c"># cut every loop, close it with a fixed point</span></pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="2"><span class="new">opt      = <span class="fn">optimise</span>(design={"R": (5, 10)}, minimise=<span class="md">Cost</span>)</span>
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span><span class="new">, opt</span>)
+study    = declared + <span class="new"><span class="fn">mdf</span>(opt)</span></pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="3">opt      = <span class="fn">optimise</span>(design={"R": (5, 10)}, minimise=<span class="md">Cost</span>)
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span>, opt)
+<span class="fn">mdf</span>      = declared + <span class="fn">mdf</span>(opt)
+<span class="fn">sand</span>     = declared + <span class="new"><span class="fn">sand</span>(opt)</span></pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="4">opt      = <span class="fn">optimise</span>(design={<span class="new">"j": (0.5, 2)</span>}, minimise=<span class="md">Cost</span>)
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span>, opt)
+study    = declared + <span class="fn">mdf</span>(opt)</pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="5">opt      = <span class="fn">optimise</span>(design={"j": (0.5, 2)}, minimise=<span class="md">Cost</span>)
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="del"><span class="md">PowerBalance</span></span>, …, <span class="md">Cost</span>, opt)
+study    = declared + <span class="fn">mdf</span>(opt)</pre>
+<pre class="fragment fade-in" data-fragment-index="6"><span class="new"><span class="fn">@rate</span>("T", initial="T(0)", span="t_s")</span>    <span class="c"># was @function("T")</span>
+<span class="k">def</span> <span class="md">PowerBalance</span>(P_fus, I_p): …           <span class="c"># returns dT/dt</span>
+study    = declared + <span class="fn">mdf</span>(opt)            <span class="c"># unchanged</span></pre>
+</div>
+<div class="over-video p3-ov">
+<p><span class="fragment fade-in-then-out" data-fragment-index="1">Cut: models acyclic</span></p>
+<p><span class="fragment fade-in-then-out" data-fragment-index="2">An optimiser over <span class="math inline">\(R\)</span></span></p>
+<p><span class="fragment fade-in-then-out" data-fragment-index="3">An optimiser over <span class="math inline">\(R\)</span></span></p>
+<p><span class="fragment fade-in-then-out" data-fragment-index="4">Another design variable, <span class="math inline">\(j\)</span></span></p>
+<p><span class="fragment fade-in-then-out" data-fragment-index="5">Removal of a model</span></p>
+<p><span class="fragment" data-fragment-index="6">ODE integrator of rate <span class="math inline">\(\dot T\)</span></span></p>
+</div>
+</section>
+<section id="cottax-structure" class="slide level2">
+<h2>cottax structure</h2>
+<div class="p3-layers">
+<p><img data-src="figures/part3/cottax_layers.svg" class="p3-layers-fig"></p>
+<div class="p3-layers-text">
+<div class="fragment" data-fragment-index="1">
+<p><strong>core</strong> <span class="p3-lw">– the graph: mathematical checks &amp; graph ops</span></p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><strong>consumers</strong> <span class="p3-lw">– what is done with a graph</span></p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p><strong>types plug in</strong> <span class="p3-lw">– conditions (algebraic, ode) and data (pytree) implement interface</span></p>
+</div>
+<div class="fragment" data-fragment-index="4">
+<p><strong>JAX</strong> <span class="p3-lw">– one way to execute it, not the framework</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="cottax-in-code" class="slide level2">
+<h2>cottax in code</h2>
+<div id="p3-cx">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-code-line-numbers="|4-6|10-12|14-15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="im">import</span> cottax.assemblies.jax <span class="im">as</span> cx</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>flat <span class="op">=</span> cx.flat</span>
+<span id="cb3-3"><a href="" aria-label="3"></a></span>
+<span id="cb3-4"><a href="" aria-label="4"></a><span class="at">@flat.function</span>(<span class="st">"I_p"</span>)          <span class="co"># what it writes</span></span>
+<span id="cb3-5"><a href="" aria-label="5"></a><span class="kw">def</span> Current(I_cd, f_bs):       <span class="co"># what it reads</span></span>
+<span id="cb3-6"><a href="" aria-label="6"></a>    <span class="cf">return</span> I_cd <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> f_bs)</span>
+<span id="cb3-7"><a href="" aria-label="7"></a></span>
+<span id="cb3-8"><a href="" aria-label="8"></a><span class="co"># ... Geometry, MHD, Bootstrap, Fusion, PowerBalance, WallLoad, Shield, Magnet, Cost</span></span>
+<span id="cb3-9"><a href="" aria-label="9"></a></span>
+<span id="cb3-10"><a href="" aria-label="10"></a>opt <span class="op">=</span> flat.optimise(design<span class="op">=</span>{<span class="st">"R"</span>: (<span class="dv">5</span>, <span class="dv">10</span>)}, minimise<span class="op">=</span>Cost)</span>
+<span id="cb3-11"><a href="" aria-label="11"></a>declared <span class="op">=</span> flat.declare(Geometry, Current, MHD, Bootstrap, Fusion, PowerBalance,</span>
+<span id="cb3-12"><a href="" aria-label="12"></a>                        WallLoad, Shield, Magnet, Cost, opt)</span>
+<span id="cb3-13"><a href="" aria-label="13"></a></span>
+<span id="cb3-14"><a href="" aria-label="14"></a>study <span class="op">=</span> declared <span class="op">+</span> flat.mdf(opt) <span class="op">+</span> flat.drive(cx.ScipyMinimize(), cx.Picard())</span>
+<span id="cb3-15"><a href="" aria-label="15"></a>result <span class="op">=</span> flat.run(study, read_from<span class="op">=</span>{cx.Start: guesses})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="p3-cx-lab fragment" data-fragment-index="0" style="top: 93px; height: 145px;">Model wiring</div>
+<div class="p3-cx-lab fragment" data-fragment-index="1" style="top: 267px; height: 87px;">Declaring the analysis</div>
+<div class="p3-cx-lab fragment" data-fragment-index="2" style="top: 383px; height: 58px;">Running</div>
+<script>  // the line-highlight steps take indices 0, 1, 2 only if the code element has one (Quarto puts it on the div)
+  document.querySelector('#p3-cx pre code').setAttribute('data-fragment-index', '0');
+</script>
+</div>
+<div class="fragment p3-jx" data-fragment-index="3">
+<div class="p3-jx-title">Traced by JAX: compiled &amp; differentiable &amp; exact same as manual ordering</div>
+<div class="p3-jx-cols">
+  <div class="p3-jx-col">
+    <div class="p3-jx-head"><code>flat.mdf(opt)</code></div>
+<pre>{ lambda ; gd ge gf gg gh gi gj gk. let
+  gq:<span class="jh">f64[1]</span> _ = pure_callback[…] gd ge … gl gp  <span class="jc"># optimiser: R</span>
+  gt = mul gs gd                    <span class="jc"># Geometry</span>
+  gu = add gs gd
+  gv = div gd gs
+  _ gw gx _ _ _ = <span class="jh">jit[name=fixed_point jaxpr={…}]</span> gj gk gf gg gv gt
+                                    <span class="jc"># the plasma loop, solved inside</span>
+  iy = sub 1.0 gw                   <span class="jc"># Current</span>
+  iz = div gf iy
+  ⋮
+  jv = integer_pow[y=2] ju          <span class="jc"># Cost</span>
+  jw = add jq jv
+  in (…) }</pre>
+  </div>
+  <div class="p3-jx-col">
+    <div class="p3-jx-head"><code>flat.sand(opt)</code></div>
+<pre>{ lambda ; a b c d e f g h. let
+  x:<span class="jh">f64[3]</span> _ = pure_callback[…] a b c d e l w  <span class="jc"># optimiser: R, both copies</span>
+  be = mul bb a                     <span class="jc"># Geometry</span>
+  bf = add bb a
+  bg = div a bb
+                                    <span class="jc"># no loop: the copies are unknowns</span>
+
+  bh = sub 1.0 bc                   <span class="jc"># Current</span>
+  bi = div c bh
+  ⋮
+  ce = integer_pow[y=2] cd          <span class="jc"># Cost</span>
+  cf = add bz ce
+  in (…) }</pre>
+  </div>
+</div>
+</div>
+<div class="fragment p3-nonjax" data-fragment-index="4"><b>Not JAX?</b> a <code>jax.pure_callback</code>
++ a custom derivative rule: the code's own adjoint (custom VJP) where it has one, else finite differences (n + 1 calls)</div>
+</section>
+<section id="process-stepper" class="slide level2 p3-stepper">
+<h2>Tokamak PROCESS</h2>
+<iframe class="p3-step-frame" data-src="figures/process_steps/process_steps_tokamak.html">
+</iframe>
+</section>
+<section id="process-stepper-coupled" class="slide level2 p3-stepper">
+<h2>Stellarator PROCESS</h2>
+<iframe class="p3-step-frame" data-src="figures/process_steps/process_steps_helias_coupled.html">
+</iframe>
+</section>
+<section id="process-on-cottax-numbers" class="slide level2">
+<h2>PROCESS on cottax: numbers</h2>
+<table class="p3-bench caption-top">
+<thead>
+<tr class="header">
+<th rowspan="2" class="nm" data-quarto-table-cell-role="th">PROCESS reference case</th>
+<th rowspan="2" data-quarto-table-cell-role="th"><em>n</em></th>
+<th rowspan="2" data-quarto-table-cell-role="th">nodes</th>
+<th colspan="2" data-quarto-table-cell-role="th">one evaluation (ms)</th>
+<th colspan="2" data-quarto-table-cell-role="th">one Jacobian (ms)</th>
+<th colspan="2" data-quarto-table-cell-role="th">whole optimisation</th>
+</tr>
+<tr class="sub even">
+<th data-quarto-table-cell-role="th">cottax</th>
+<th data-quarto-table-cell-role="th">PROCESS</th>
+<th data-quarto-table-cell-role="th">cottax</th>
+<th data-quarto-table-cell-role="th">PROCESS</th>
+<th data-quarto-table-cell-role="th">cottax</th>
+<th data-quarto-table-cell-role="th">PROCESS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="nm">Stellarator</td>
+<td>8</td>
+<td>122</td>
+<td class="us">0.24</td>
+<td class="was">41</td>
+<td class="us">0.51</td>
+<td class="was">1100</td>
+<td class="us">290 ms <span class="arm">SAND</span></td>
+<td class="was">180 s</td>
+</tr>
+<tr class="even">
+<td class="nm">Tokamak</td>
+<td>19</td>
+<td>178</td>
+<td class="us">1.1</td>
+<td class="was">27</td>
+<td class="us">4.8</td>
+<td class="was">1800</td>
+<td class="us">270 ms <span class="arm">MDF</span></td>
+<td class="was">49 s</td>
+</tr>
+</tbody>
+</table>
+
+<div class="fragment p3-batch"><b>Batched</b> on one GPU (H100): 500k consistent analyses &amp; Jacobians of the stellarator per second
+</div></section>
+<section id="part-iii-conclusions" class="slide level2">
+<h2>Part III: Conclusions</h2>
+<div class="p3-concl3">
+<p><img data-src="figures/logos/cottax-logo.svg" class="c3-logo"></p>
+<div class="c3-steps">
+<ul>
+<li>Flexible graph-based MDAO framework that can run in JAX</li>
+<li>Executability checks</li>
+<li>Reconfiguration</li>
+</ul>
+<div class="fragment" data-fragment-index="1">
+<p><span class="c3-n">1</span> <strong>Declare</strong> <span class="c3-what">– models with explicit I/O &amp; requirements</span></p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><span class="c3-n">2</span> <strong>Architecture</strong> <span class="c3-what">– through graph operations (presets and custom)</span></p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p><span class="c3-n">3</span> <strong>Compile </strong> <span class="c3-what">– one JAX function: transformable, differentiable, batched, CPU or GPU</span></p>
+</div>
+</div>
+<div class="c3-outlook fragment" data-fragment-index="5">
+<p><span class="req-tag">Outlook</span></p>
+<p><strong>MBSE</strong> <span class="c3-what">– from and to e.g.&nbsp;SysML/ESL</span></p>
+<p><strong>Control</strong> <span class="c3-what">– supervisory/optimal control</span></p>
+<p><strong>Backends</strong> <span class="c3-what">– Julia/OpenMDAO/C/distributed</span></p>
+<p><strong>Stellarator Optimization</strong> <span class="c3-what">– coupled to PROCESS (sort of done)</span></p>
+</div>
+</div>
+</section>
+<section id="conclusions" class="slide level2">
+<h2>Conclusions</h2>
+<div class="cc-row">
+<div class="cc-card fragment" data-fragment-index="1">
+<p><span class="part-tag">Part I</span></p>
+<p><span class="cc-name">jax-sbgeom</span></p>
+<p><span class="cc-what">Parametric stellarator geometry</span></p>
+<ul>
+<li>Coils &amp; blanket layers</li>
+<li>Differentiable end to end</li>
+<li>Reparametrizable</li>
+</ul>
+<p><img data-src="figures/geometry_mesh.png" class="cc-fig" alt="coils and blanket mesh (jax-sbgeom)"></p>
+</div>
+<div class="cc-card fragment" data-fragment-index="2">
+<p><span class="part-tag">Part II</span></p>
+<p><span class="cc-name">jax-sn</span></p>
+<p><span class="cc-what">Deterministic neutronics</span></p>
+<ul>
+<li>Full discretisation of 6D equation</li>
+<li>Benchmarked on HELIAS5 and SQuID: faster but more memory</li>
+<li>Adjoint method for cheap gradients</li>
+<li>Used for blanket optimization</li>
+</ul>
+<p><img data-src="figures/squid_3d_crop.png" class="cc-fig" alt="SQuID: neutron flux on blanket and coils (jax-sn)"></p>
+</div>
+<div class="cc-card fragment" data-fragment-index="3">
+<p><span class="part-tag">Part III</span></p>
+<p><span class="cc-name">cottax</span></p>
+<p><span class="cc-what">Integration as graph operations</span></p>
+<ul>
+<li>Declared models with I/O &amp; requirements</li>
+<li>Flexible reconfiguration</li>
+<li>Fast execution option through JAX</li>
+<li>PROCESS rewritten</li>
+</ul>
+<p><img data-src="figures/part3/process_tok_b.svg" class="cc-fig" alt="PROCESS as a sorted graph: three small loops"></p>
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1920,
+
+        height: 1080,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    // Re-rendered clips keep their file names, and Chrome's media cache keeps serving the old ones
+    // even after a normal reload. A per-load query string makes every page load fetch the current
+    // files (local files, so the cost is nil). Runs as the body is parsed, before the videos load much.
+    (() => {
+      const v = Date.now();
+      document.querySelectorAll('.reveal video[src]').forEach(el => {
+        el.src = el.getAttribute('src').split('?')[0] + '?v=' + v;
+      });
+    })();
+    </script>
+    <script>
+    // Videos with class "fragment" start playing when they appear, and rewind when hidden again.
+    window.addEventListener('load', () => {
+      Reveal.on('fragmentshown', e => {
+        e.fragments.forEach(f => { if (f.tagName === 'VIDEO') { f.currentTime = 0; f.play(); } });
+      });
+      Reveal.on('fragmenthidden', e => {
+        e.fragments.forEach(f => { if (f.tagName === 'VIDEO') { f.pause(); f.currentTime = 0; } });
+      });
+    });
+    </script>
+    <script>
+    // Animation videos span the full window width without being scaled: the box keeps the slide's
+    // video height (936 on the 1920 x 1080 deck) and widens to the window, and object-fit: cover crops the spare sides of
+    // the 2304 x 936 render (anim/style.py). Wider than the render itself, white bars take over.
+    // Only sets --bleed-w; custom.scss derives the box's width and centring margin from it.
+    window.addEventListener('load', () => {
+      const H = 936, RENDER = 2304 / 936;
+      const bleed = () => {
+        const W = Reveal.getConfig().width;
+        const w = Math.min(Math.max(W, window.innerWidth / Reveal.getScale()), H * RENDER);
+        document.documentElement.style.setProperty('--bleed-w', w + 'px');
+      };
+      bleed();
+      Reveal.on('resize', bleed);
+      Reveal.on('ready', bleed);
+    });
+    </script>
+    <script>
+    // Chained stacks: in an `.r-stack.chain`, a clip that finishes playing shows the next clip of the
+    // same stack, so one click starts the whole sequence. The last clip stays on screen. A clip with
+    // class "click" waits for a click instead (the chain stops before it).
+    // Rehearsal aid: press "a" to toggle auto-advance everywhere. While on, any fragment video that
+    // finishes triggers the next fragment/slide, so the whole deck plays through.
+    window.addEventListener('load', () => {
+      let auto = false;
+      Reveal.addKeyBinding({ keyCode: 65, key: 'A', description: 'Toggle auto-advance of videos' }, () => {
+        auto = !auto;
+        console.log('[autoplay]', auto ? 'on' : 'off');
+      });
+      document.querySelectorAll('.reveal video.fragment').forEach(v => {
+        v.addEventListener('ended', () => {
+          if (!v.classList.contains('current-fragment')) return;
+          const chained = v.closest('.r-stack.chain') && v.nextElementSibling?.matches('video.fragment:not(.click)');
+          if (auto || chained) Reveal.next();
+        });
+      });
+    });
+    </script>
+    <!-- Python in .sbg-code: pandoc leaves calls and keyword arguments untagged; wrap them in spans
+         (cl: a CapWords name of 4+ letters (not e.g. Jv), fu: another name followed by "(", at: a name directly followed by "=", as in f(n_theta=64)) for custom.scss to colour.
+         Comments and strings are left alone. -->
+    <script>
+    document.querySelectorAll('.sbg-code code').forEach(code => {
+      const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const parent = node.parentElement;
+        if (parent.matches('span.co, span.st, span.dv, span.fl, span.op, a')) return;
+        const next = node.nextSibling;
+        const kwarg = next && next.nodeType === 1 && next.matches('span.op') && next.textContent === '=';
+        let html = node.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/\b([A-Z][a-z]\w{2,})\b|\b([A-Za-z_]\w*)(?=\()/g,
+            (m, cl, fu) => cl ? `<span class="cl">${cl}</span>` : `<span class="fu">${fu}</span>`);
+        if (kwarg) html = html.replace(/\b([A-Za-z_]\w*)$/, '<span class="at">$1</span>');
+        if (html === node.textContent) return;
+        const tmp = document.createElement('span');
+        tmp.innerHTML = html;
+        node.replaceWith(...tmp.childNodes);
+      });
+    });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
