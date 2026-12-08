@@ -1,0 +1,21 @@
+# Quarto output: rebuild with `quarto render index.qmd`
+index.html
+index_files/
+.quarto/
+_freeze/
+
+# Manim build output (anim/render.sh copies finished clips to videos/)
+build_anim/
+anim/media/
+anim/data/
+__pycache__/
+*.pyc
+
+# Editor / OS junk
+.DS_Store
+*.swp
+
+presentation_share.zip
+
+# Claude Code working notes: local only
+CLAUDE.md

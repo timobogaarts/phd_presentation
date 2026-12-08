@@ -1,0 +1,11 @@
+<script>
+// Videos with class "fragment" start playing when they appear, and rewind when hidden again.
+window.addEventListener('load', () => {
+  Reveal.on('fragmentshown', e => {
+    e.fragments.forEach(f => { if (f.tagName === 'VIDEO') { f.currentTime = 0; f.play(); } });
+  });
+  Reveal.on('fragmenthidden', e => {
+    e.fragments.forEach(f => { if (f.tagName === 'VIDEO') { f.pause(); f.currentTime = 0; } });
+  });
+});
+</script>

@@ -1,0 +1,354 @@
+// Part III draft deck (part3.qmd) only: layered over custom.scss. Merge into custom.scss when Part III moves into
+// index.qmd. Class prefix p3-.
+/*-- scss:defaults --*/
+$p3-grey: #8a7f7a;
+$p3-red: rgb(179, 53, 40);
+$p3-blue: #005b96;
+$p3-brand: #8f3e2e;
+
+/*-- scss:rules --*/
+// A grey line under the title (what the slide's picture is)
+.reveal .slides section .p3-sub { position: absolute; left: 0; top: 150px; font-size: 0.6em; color: $p3-grey; margin: 0; }
+
+// Figure stages that swap in place: one image per click, stacked; each opaque so the one below does not show through
+.reveal .slides section .p3-stack { display: grid; }
+.reveal .slides section .p3-stack > * { grid-area: 1 / 1; margin: 0; }
+.reveal .slides section .p3-stack img { margin: 0; max-width: none; max-height: none; background: white; }   // on the image: Quarto wraps each in a <p>
+
+// "One evaluation is already a coupled problem": the graph under the grey line, full width
+.reveal .slides section .p3-graph { position: absolute; left: 0; top: 215px; }
+.reveal .slides section .p3-graph img { width: 1920px; }
+
+// (unused since 2026-12-07: the two-column "wired by hand vs declared" slide)
+.reveal .slides section .p3-cols { display: flex; gap: 40px; align-items: flex-start; margin-top: 30px; text-align: left; }
+.reveal .slides section .p3-cols > div { flex: 1 1 0; min-width: 0; }
+.reveal .slides section .p3-cols .p3-colhead { font-size: 0.6em; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #c8823c; margin: 0 0 0.3em; }
+.reveal .slides section .p3-cols pre { margin: 0; width: 100%; box-shadow: none; background: #f7f3f1; }
+.reveal .slides section .p3-cols pre code { font-size: 0.52em; line-height: 1.4; max-height: none; padding: 0.7em 0.9em; color: #3d3330; }
+.reveal .slides section .p3-cols .p3-note { font-size: 0.6em; color: $p3-grey; margin: 0.5em 0 0; line-height: 1.3; }
+.reveal .slides section .p3-cols .p3-note strong { color: $p3-brand; }
+
+// The matrix slides: cottax's N2 left, a line or two right
+.reveal .slides section .p3-matrix { position: absolute; left: 60px; top: 200px; }
+.reveal .slides section .p3-matrix img { height: 680px; }
+.reveal .slides section .p3-right { position: absolute; left: 1080px; top: 260px; width: 820px; text-align: left; font-size: 0.75em; }
+.reveal .slides section .p3-right p { margin: 0 0 0.8em; }
+.reveal .slides section .p3-right .p3-g { color: $p3-grey; font-size: 0.8em; }
+.reveal .slides section .p3-sched { line-height: 1.7; }
+.reveal .slides section .p3-sched .run { color: $p3-grey; }
+.reveal .slides section .p3-sched .solve { color: $p3-brand; font-weight: 600; }
+
+// Placeholder for an animation still to be built
+.reveal .slides section .p3-todo { margin-top: 60px; text-align: left; font-size: 0.6em; color: $p3-grey;
+  border: 2px dashed #e6ddd9; border-radius: 14px; padding: 0.8em 1.1em; }
+.reveal .slides section .p3-todo ol { margin: 0.3em 0 0 1.2em; }
+
+// "Wired by hand": hand-coloured code whose lines move on clicks. Each line sits at row --r (and indent --x, in ch);
+// empty fragments (.st1-3) set the state, CSS :has() moves the lines (top/left transitions).
+.reveal .slides section .p3-code { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; color: #3d3330; }
+.reveal .slides section .p3-code .kw { color: #0000ff; }
+.reveal .slides section .p3-code .fu { color: #795e26; }
+.reveal .slides section .p3-code .co { color: #008000; }
+.reveal .slides section .p3-code .st { color: #a31515; }
+.reveal .slides section .p3-code .g, .reveal .slides section .p3-code .g * { color: #c4bab5; }
+.reveal .slides section .p3-ev { position: absolute; left: 0; top: 215px; width: 1000px; height: 590px;
+  font-size: 27px; background: #f7f3f1; border-radius: 10px; }
+.reveal .slides section .p3-ev .ln { position: absolute; --x: 0; left: calc(24px + var(--x) * 1ch); top: calc(16px + var(--r) * 1.55em);
+  white-space: pre; line-height: 1.4; padding: 0 0.3em; border-radius: 6px;
+  transition: top 0.9s ease, left 0.9s ease, opacity 0.5s ease, background-color 0.5s ease; }
+.reveal .slides section .p3-ev .ln {     // the starting row: data-r="n" (not inline: the click states below must win)
+  @for $i from 0 through 12 { &[data-r="#{$i}"] { --r: #{$i}; } } }
+.reveal .slides section .p3-ev .imp { opacity: 0; }
+.reveal .slides section:has(.st2.visible) .p3-ev {
+  .imp { opacity: 1; background: #dcebd6; }
+  .sh { --r: 10; } .mag { --r: 11; } .ret { --r: 12; } }
+.reveal .slides section:has(.st2.visible):not(:has(.st3.visible)) .p3-ev .rad { background: #f3d3cf; box-shadow: inset 0 -3px 0 #{$p3-red}; }
+.reveal .slides section:has(.st3.visible) .p3-ev {
+  .wall { --r: 7; --x: 4; background: #dcebd6; } .imp { --r: 8; --x: 4; } .conv { --r: 9; } }
+// the module cards on the right
+.reveal .slides section .p3-cards { position: absolute; left: 1040px; top: 215px; width: 880px; text-align: left; }
+.reveal .slides section .p3-cards pre { margin: 0 0 18px; padding: 0.55em 0.8em; font-size: 21px; line-height: 1.45;
+  background: #f7f3f1; border-radius: 10px; box-shadow: none; width: auto; white-space: pre; }
+.reveal .slides section .p3-cards .p3-cardlab { font-size: 0.48em; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #c8823c; margin: 0 0 0.25em; }
+// one caption at a time under the code
+.reveal .slides section .p3-caps { position: absolute; left: 0; top: 830px; width: 1900px; display: grid; text-align: left; }
+.reveal .slides section .p3-caps > * { grid-area: 1 / 1; margin: 0; font-size: 0.8em; }
+.reveal .slides section .p3-caps .bad { color: $p3-red; }
+.reveal .slides section .p3-caps .p3-g { color: $p3-grey; }
+
+// "Declared": the code (the declare list dimmed, the edit not), cottax's matrix right
+.reveal .slides section .p3-decl { position: absolute; left: 0; top: 215px; width: 1020px; text-align: left; }
+.reveal .slides section .p3-decl pre { margin: 0; padding: 0.7em 0.9em; font-size: 25px; line-height: 1.5;
+  background: #f7f3f1; border-radius: 10px; box-shadow: none; width: auto; white-space: pre; }
+.reveal .slides section .p3-decl .hl { background: #dcebd6; border-radius: 6px; padding: 0 0.15em; }
+.reveal .slides section .p3-decl .p3-g { margin: 0.6em 0 0; font-size: 0.6em; color: $p3-grey; }
+.reveal .slides section .p3-declm { position: absolute; left: 1080px; top: 200px; }
+.reveal .slides section .p3-declm img { height: 640px; }
+.reveal .slides section .p3-declm .p3-g { font-size: 0.6em; color: $p3-grey; margin: 0.2em 0 0 200px; }
+
+// "How you solve a loop is a choice": two panels of nested boxes
+.reveal .slides section .p3-arch { display: flex; gap: 60px; margin-top: 40px; text-align: left; }
+.reveal .slides section .p3-arch > div { flex: 1 1 0; }
+.reveal .slides section .p3-arch h3 { font-size: 0.8em; color: $p3-brand; margin: 0 0 0.4em; }
+.reveal .slides section .p3-box { border: 3px solid #c8823c; border-radius: 14px; padding: 0.5em 0.7em; font-size: 0.62em; }
+.reveal .slides section .p3-box .p3-box { border-color: $p3-brand; border-style: dashed; margin-top: 0.5em; font-size: 1em; }
+.reveal .slides section .p3-box .p3-boxlab { font-weight: 600; color: #c8823c; display: block; margin-bottom: 0.2em; }
+.reveal .slides section .p3-box .p3-box .p3-boxlab { color: $p3-brand; }
+.reveal .slides section .p3-box .p3-models { color: $p3-grey; display: block; margin-top: 0.4em; }
+.reveal .slides section .p3-analogy { font-size: 0.6em; color: $p3-grey; margin-top: 0.8em; }
+.reveal .slides section .p3-switch pre { margin: 0.6em 0 0; box-shadow: none; background: #f7f3f1; width: 100%; }
+.reveal .slides section .p3-switch pre code { font-size: 0.62em; line-height: 1.45; padding: 0.6em 0.9em; color: #3d3330; }
+
+// "One compiled, differentiable function"
+.reveal .slides section .p3-ad { text-align: left; margin-top: 30px; }
+.reveal .slides section .p3-ad > .fragment, .reveal .slides section .p3-ad > p { margin: 0 0 0.6em; }
+.reveal .slides section .p3-ad .p3-small { font-size: 0.62em; color: $p3-grey; line-height: 1.35; }
+.reveal .slides section .p3-ad .p3-small strong { color: #3d3330; }
+.reveal .slides section .p3-ad .tbox { display: inline-block; font-size: 0.85em; margin: 0.2em 0 0.8em; }
+
+// processax: the paper's matrix left (two panels swapping), the numbers right
+.reveal .slides section .p3-proc { position: absolute; left: 0; top: 165px; width: 760px; text-align: left; }
+.reveal .slides section .p3-proc img { width: 700px; height: 700px; }
+.reveal .slides section .p3-proc .p3-cap { font-size: 0.55em; color: #3d3330; margin: 0.25em 0 0; }
+.reveal .slides section .p3-proc .p3-cap .p3-g { color: $p3-grey; }
+.reveal .slides section .p3-nums { position: absolute; left: 820px; top: 190px; width: 1100px; text-align: left; }
+.reveal .slides section .p3-num { margin: 0 0 0.5em; }
+.reveal .slides section .p3-num .p3-what { font-size: 0.65em; color: #3d3330; display: block; }
+.reveal .slides section .p3-num .p3-big { font-size: 1.9em; font-weight: 600; color: $p3-brand; line-height: 1.05; }
+.reveal .slides section .p3-num .p3-was { font-size: 0.6em; color: $p3-grey; margin-left: 0.6em; }
+.reveal .slides section .p3-num .p3-how { font-size: 0.5em; color: $p3-grey; display: block; line-height: 1.3; }
+.reveal .slides section .p3-nums .p3-line { font-size: 0.62em; margin: 0 0 0.6em; line-height: 1.35; }
+.reveal .slides section .p3-nums .p3-foot { font-size: 0.5em; color: $p3-grey; line-height: 1.35; }
+
+// "Part III: Conclusions" (.hl-integration): as Part I's .hl-schema, with the integration symbols in colour
+.reveal .slides section.hl-integration :is(.req-prob, .fig-lab) mjx-container,
+.reveal .slides section.hl-integration :is(.req-prob, .fig-lab) mjx-container [class*="eq-"] { color: #d8cfcb; }
+.reveal .slides section.hl-integration :is(.req-prob, .fig-lab) mjx-container .eq-integration { color: $p3-brand; }
+
+// Backup: the interactive cottax view
+.reveal .slides section .p3-frame { width: 1880px; height: 860px; border: 1px solid #e6ddd9; margin-top: 10px; }
+
+// over-video captions: one line at a time, in the clip's top band
+.reveal .slides section .p3-ov { display: grid; top: 160px; }
+.reveal .slides section .p3-ov > * { grid-area: 1 / 1; margin: 0; font-size: 0.8em; color: #3d3330; }
+
+// "The recipe": cottax's N2 at each step left (one canvas, swapped in place), the steps right
+.reveal .slides section .p3-recipe { position: absolute; left: 0; top: 190px; }
+.reveal .slides section .p3-recipe img { height: 700px; }
+.reveal .slides section .p3-steps { position: absolute; left: 1060px; top: 230px; width: 860px; text-align: left; font-size: 0.72em; }
+.reveal .slides section .p3-steps > .fragment, .reveal .slides section .p3-steps > p { margin: 0 0 0.9em; }
+.reveal .slides section .p3-steps .p3-g { color: $p3-grey; }
+.reveal .slides section .p3-steps strong { color: $p3-brand; }
+.reveal .slides section .p3-steps .p3-arch-name { color: #4a8f3f; font-weight: 600; white-space: nowrap; }
+.reveal .slides section .p3-steps .p3-switch pre code { font-size: 0.68em; }
+
+// the needed function in captions: a capital symbol in the brand colour (\class{p3-F}{F})
+.reveal .slides section mjx-container .p3-F { color: $p3-brand; }
+
+// "Required" / "Given" in captions: small caps like the requirements slides' .req-tag, inline
+.reveal .slides section .p3-ov .p3-tag { font-size: 0.75em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: $thumb-III; margin-right: 0.6em; }
+
+// a slide whose first caption stays (REQUIRED ...): it keeps line 1, the others take turns on line 2
+.reveal .slides section .p3-ov.p3-req > p:first-child { grid-area: 1 / 1; }
+.reveal .slides section .p3-ov.p3-req > p:not(:first-child) { grid-area: 2 / 1; margin-top: 0.2em; }
+
+// REQUIRED / GIVEN lines: one centred column, left-aligned inside, tags in a fixed-width column so the texts line up
+.reveal .slides section .p3-ov.p3-req { justify-content: center; }
+.reveal .slides section .p3-ov.p3-req > p { text-align: left; }
+.reveal .slides section .p3-ov.p3-req .p3-tag { display: inline-block; width: 6.6em; margin-right: 0; }
+
+// "Integrated analysis": REQUIRED and GIVEN keep lines 1 and 2, the rest take turns on line 3
+.reveal .slides section .p3-ov.p3-req > p:nth-child(2) { grid-area: 2 / 1; }
+.reveal .slides section .p3-ov.p3-req > p:nth-child(n+3) { grid-area: 3 / 1; margin-top: 0.2em; }
+// click 3: the clip shrinks to the left half (same mechanism as the PhD slide's .fragment.shrink), PROCESS's code right
+.reveal .slides section .fragment.shrink.p3-shrink.visible { transform: translate(-480px, 70px) scale(0.55); }
+.reveal .slides section .p3-proc-code {
+  position: absolute; left: 1000px; top: 335px; width: 900px; z-index: 3; text-align: left; font-size: 21px;
+  background: #f7f3f1; border-radius: 10px; padding: 12px 20px;
+  pre { margin: 0; padding: 0; width: auto; box-shadow: none; background: none; font-size: 1em; line-height: 1.45;
+        font-family: inherit; overflow: visible; }
+  .p3-cardlab { font-family: "Fira Sans", sans-serif; font-size: 0.8em; color: #8a7f7a; margin-bottom: 0.3em; }
+  .p3-run { border-radius: 5px; transition: background-color 0.5s ease; }
+}
+.reveal .slides section:has(.p3-st4.visible) .p3-proc-code .p3-run { background-color: rgba(179, 53, 40, 0.16); }
+.reveal .slides section .p3-ov .p3-tag.p3-keep { text-transform: none; }   // "SoTA" keeps its case
+
+// "Integrated analysis": F written two ways, stacked right of the shrunk clip; loop lines tinted
+.reveal .slides section .p3-proc-code { top: 330px; padding: 14px 22px; background: none; }
+.reveal .slides section .p3-proc-code > .fragment { background: #f7f3f1; border-radius: 10px; padding: 10px 18px 12px;
+  margin-bottom: 22px; }
+.reveal .slides section .p3-proc-code .p3-loop { background-color: rgba(179, 53, 40, 0.12); border-radius: 4px; }
+
+// click 5: the first block collapses away, the new model's card takes the space under the second
+.reveal .slides section .p3-proc-code .p3-codeA { max-height: 400px; overflow: hidden;
+  transition: max-height 0.7s ease, opacity 0.4s ease, padding 0.7s ease, margin 0.7s ease !important; }
+.reveal .slides section:has(.p3-st5.visible) .p3-proc-code .p3-codeA { max-height: 0; opacity: 0 !important;
+  padding-top: 0; padding-bottom: 0; margin-bottom: 0; }
+.reveal .slides section .p3-proc-code .p3-newmodel { border: 2px solid $p3-brand; background: #fbf8f6; }
+
+// "Common approach" is the longest tag: the tag column is as wide as it, so all the caption texts still line up
+.reveal .slides section .p3-ov.p3-req .p3-tag { width: 11.5em; }
+// requirement marks in the code labels
+.reveal .slides section .p3-proc-code .p3-mark { margin-left: 0.8em; font-weight: 600; }
+.reveal .slides section .p3-proc-code .p3-mark.ok { color: #4a8f3f; }
+.reveal .slides section .p3-proc-code .p3-mark.no { color: #b33528; }
+.reveal .slides section .p3-proc-code .p3-mark.partly { color: $thumb-III; }
+// only REQUIRED / GIVEN carry tags again: the narrow tag column
+.reveal .slides section .p3-ov.p3-req .p3-tag { width: 6.6em; }
+
+// clicks 5-6: the power balance in the code. New lines hidden until click 5; block b swaps to its grown loop on 6
+.reveal .slides section .p3-proc-code .p3-new { display: none; }
+.reveal .slides section:has(.p3-st5.visible) .p3-proc-code .p3-new { display: inline; }
+.reveal .slides section .p3-proc-code .p3-new.ok .p3-loop { background-color: rgba(74, 143, 63, 0.22); }
+.reveal .slides section .p3-proc-code .p3-new.bad { background-color: rgba(179, 53, 40, 0.28); border-radius: 4px; }
+.reveal .slides section .p3-proc-code .p3-b2 { display: none; }
+.reveal .slides section:has(.p3-st6.visible) .p3-proc-code .p3-b1 { display: none; }
+.reveal .slides section:has(.p3-st6.visible) .p3-proc-code .p3-b2 { display: block; }
+.reveal .slides section .p3-proc-code .p3-grow { background-color: rgba(179, 53, 40, 0.26); }
+
+// click 7: the slide's conclusion, top left between the captions and the shrunk F box (as .ad-concl in Part II)
+.reveal .slides section .p3-concl { position: absolute; left: 40px; top: 345px; width: 880px; z-index: 3;
+  font-size: 0.62em; line-height: 1.3; text-align: left; }
+.reveal .slides section .p3-concl p { margin: 0.35em 0; }
+
+// "Inspiration: MDAO": a few short lines
+.reveal .slides section .p3-mdao { font-size: 0.8em; line-height: 1.5; text-align: left; margin-top: 1.5em; }
+.reveal .slides section .p3-mdao ul { margin-top: 0.4em; }
+
+// MDAO slide: the graph paper's comparison table (MDAO rows + cottax)
+.reveal .slides section .p3-mdao { margin-top: 0.6em; }
+.reveal .slides section table.p3-sota { margin: 0.5em auto 0; font-size: 0.55em; border-collapse: collapse; width: 1700px; }
+.reveal .slides section table.p3-sota th, .reveal .slides section table.p3-sota td { border: none; padding: 0.35em 0.6em;
+  text-align: center; vertical-align: middle; line-height: 1.15; }
+.reveal .slides section table.p3-sota thead th { font-weight: 600; color: $tc-brand-primary; border-bottom: 2px solid $thumb-III; }
+.reveal .slides section table.p3-sota tbody th { text-align: left; font-weight: 600; width: 16%; }
+.reveal .slides section table.p3-sota tbody tr:nth-child(even) { background: #f7f3f1; }
+.reveal .slides section table.p3-sota td { font-size: 1.25em; font-weight: 700; }
+.reveal .slides section table.p3-sota td small { display: block; font-size: 0.55em; font-weight: 400; color: #8a7f7a; }
+.reveal .slides section table.p3-sota .y { color: #4a8f3f; }
+.reveal .slides section table.p3-sota .p { color: $thumb-III; }
+.reveal .slides section table.p3-sota .n { color: #b33528; }
+.reveal .slides section table.p3-sota tr.p3-us { border-top: 2px solid $thumb-III; background: color-mix(in srgb, $thumb-III 10%, white); }
+.reveal .slides section table.p3-sota tr.p3-us th { color: $tc-brand-primary; }
+
+// MDAO slide, click 2: cottax as its own blue box under the table (logo left, one line)
+.reveal .slides section .p3-cottax { width: 1700px; margin: 0.9em auto 0; }
+.reveal .slides section .p3-cottax > p { display: flex; align-items: center; gap: 1em; margin: 0.45em 0; padding: 0 0.8em; }
+.reveal .slides section .p3-cottax img.p3-cottax-logo { height: 70px; margin: 0; }
+.reveal .slides section .p3-cottax-txt { font-size: 0.75em; text-align: left; }
+
+// "cottax in code": labels right of the code (one per highlight step), the traced jaxprs below it (click 4)
+.reveal .slides section #p3-cx { position: relative; margin-top: 4px; }
+.reveal .slides section #p3-cx pre code { font-size: 22px; line-height: 29px; }
+.reveal .slides section #p3-cx pre { padding-top: 0; padding-bottom: 0; margin: 0; }
+// the padding on the code, not the pre: reveal's highlight steps are copies of the code placed at the pre's top
+// (absolute, top 0), so a padding on the pre made the code jump up on the first click
+.reveal .slides section #p3-cx pre code { padding-top: 12px; padding-bottom: 12px; box-sizing: border-box; }
+.reveal .slides section #p3-cx div.sourceCode { margin: 0; width: 1180px; }
+.reveal .slides section .p3-cx-lab { position: absolute; left: 1230px; font-size: 30px; font-weight: 600;
+  color: #9e3b2d; border-left: 4px solid #9e3b2d; padding-left: 18px; display: flex; align-items: center; }
+.reveal .slides section .p3-jx { margin: 18px 0 0 0; }
+.reveal .slides section .p3-jx-title { font-weight: 600; color: #9e3b2d; font-size: 28px; margin: 0 0 6px 0; }
+.reveal .slides section .p3-jx-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+.reveal .slides section .p3-jx-head { font-size: 20px; margin-bottom: 4px; }
+.reveal .slides section .p3-jx-head code { color: #3d3330; background: #f3eeea; padding: 2px 10px; border-radius: 4px; }
+.reveal .slides section .p3-jx pre { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 18px;
+  line-height: 22px; color: #3d3330; background: #faf7f5; border-left: 4px solid #e3d8d1; padding: 8px 16px; margin: 0;
+  width: auto; box-shadow: none; white-space: pre; overflow: hidden; }
+.reveal .slides section .p3-jx pre .jc { color: #8a8580; font-style: italic; }
+.reveal .slides section .p3-jx pre .jh { color: #c0392b; font-weight: 600; }
+
+// stepper slides (cottax's interactive page under the title) and the numbers slide
+.reveal .slides section .p3-step-frame { width: 1920px; height: 900px; margin: 6px 0 0 -0px; border: 0; display: block; }
+.reveal .slides section .p3-nums.p3-nums-solo { position: static; width: auto; margin: 90px 0 0 60px; }
+.reveal .slides section .p3-nums.p3-nums-solo .p3-num { margin: 0 0 0.9em; }
+.reveal .slides section .p3-nums.p3-nums-solo .p3-line { font-size: 0.7em; margin: 0 0 0.3em; }
+// conclusions: outlook under the picture
+.reveal .slides section .p3-outlook { position: absolute; left: 980px; top: 700px; width: 860px; text-align: left; }
+.reveal .slides section .p3-outlook p { margin: 0 0 0.45em; font-size: 0.92em; font-weight: 600; color: $tc-brand-primary; }
+.reveal .slides section .p3-outlook p .req-note { display: block; font-size: 0.6em; color: #8a7f7a; font-weight: 400; }
+.reveal .slides section .p3-outlook .req-tag { display: block; margin-bottom: 0.4em; }
+
+// the talk's conclusion: one card per code (index.qmd "Conclusions")
+.reveal .slides section .cc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+.reveal .slides section .cc-card { border: 2px solid #e6ddd9; border-top: 8px solid $p3-brand; border-radius: 10px;
+  padding: 26px 34px 22px; text-align: left; background: #fbf8f6; min-height: 800px;
+  display: flex; flex-direction: column; }
+.reveal .slides section .cc-card p { margin: 0 0 0.25em; }
+.reveal .slides section .cc-card .cc-name { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 1.6em;
+  font-weight: 600; color: $tc-brand-primary; }
+.reveal .slides section .cc-card .cc-what { font-size: 0.9em; color: #3d3330; }
+.reveal .slides section .cc-card ul { margin: 0.8em 0 0 1em; font-size: 0.78em; line-height: 1.4; color: #3d3330; }
+.reveal .slides section .cc-card li { margin-bottom: 0.4em; }
+.reveal .slides section .cc-outlook { margin-top: 60px; text-align: left; font-size: 0.95em; color: $tc-brand-primary; }
+.reveal .slides section .cc-outlook .req-tag { display: block; margin-bottom: 0.3em; }
+.reveal .slides section .cc-outlook .cc-note { color: #8a7f7a; font-size: 0.7em; }
+.reveal .slides section .p3-nonjax { margin-top: 14px; font-size: 22px; color: #3d3330; text-align: left;
+  border-left: 4px solid #9e3b2d; padding: 6px 14px; background: #fbf8f6; }
+.reveal .slides section .p3-nonjax code { font-size: 20px; color: #9e3b2d; }
+
+// "PROCESS on cottax: numbers": the paper's architectures table, compressed
+.reveal .slides section table.p3-bench { margin: 90px auto 0; font-size: 36px; border-collapse: collapse; width: 1600px; }
+.reveal .slides section table.p3-bench th, .reveal .slides section table.p3-bench td { padding: 14px 12px; border: 0;
+  text-align: right; white-space: nowrap; }
+.reveal .slides section table.p3-bench thead th { font-weight: 600; color: #3d3330; border-bottom: 1px solid #d8cfcb;
+  text-align: center; font-size: 30px; }
+.reveal .slides section table.p3-bench thead tr.sub th { font-weight: 400; color: $p3-grey; font-size: 20px; }
+.reveal .slides section table.p3-bench .nm { text-align: left; }
+.reveal .slides section table.p3-bench td.nm code { font-size: 20px; color: $p3-grey; }
+.reveal .slides section table.p3-bench td.us { color: $p3-brand; font-weight: 600; }
+.reveal .slides section table.p3-bench td.was { color: $p3-grey; padding-right: 28px; }
+.reveal .slides section table.p3-bench td .arm { font-size: 16px; font-weight: 400; color: $p3-grey; }
+.reveal .slides section table.p3-bench tbody tr { border-bottom: 1px solid #f0e9e5; }
+.reveal .slides section .p3-batch { margin: 90px 0 0 160px; font-size: 32px; color: #3d3330; text-align: left;
+  border-left: 5px solid $p3-brand; padding: 8px 18px; background: #fbf8f6; display: inline-block; }
+.reveal .slides section .p3-batch b { color: $p3-brand; }
+// "Part III: Conclusions": cottax's workflow, four steps
+.reveal .slides section .wf-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-top: 80px; }
+.reveal .slides section .wf-step { border: 2px solid #e6ddd9; border-top: 8px solid $p3-brand; border-radius: 10px;
+  background: #fbf8f6; padding: 22px 26px 20px; text-align: left; min-height: 420px; position: relative; }
+.reveal .slides section .wf-step:not(:last-child)::after { content: "→"; position: absolute; right: -27px; top: 45%;
+  font-size: 40px; color: $p3-brand; }
+.reveal .slides section .wf-step p { margin: 0 0 0.3em; }
+.reveal .slides section .wf-step .wf-n { font-size: 26px; color: $p3-grey; font-weight: 600; }
+.reveal .slides section .wf-step .wf-name { font-size: 52px; font-weight: 600; color: $tc-brand-primary; }
+.reveal .slides section .wf-step .wf-what { font-size: 28px; color: #3d3330; line-height: 1.35; }
+.reveal .slides section .wf-step code.wf-code, .reveal .slides section .wf-step .wf-code code { font-size: 22px;
+  color: $p3-brand; background: #f1e9e5; padding: 3px 8px; border-radius: 4px; }
+.reveal .slides section .cc-card .cc-fig { margin: auto 0 0 0; width: 100%; height: 300px; object-fit: contain; }
+.reveal .slides section .cc-card p:has(> .cc-fig) { margin: auto 0 0 0; }
+.reveal .slides section .cc-card .cc-name { font-size: 1.45em; }
+.reveal .slides section .cc-card ul { margin-top: 0.5em; }
+// "Part III: Conclusions": text only
+.reveal .slides section .p3-concl3 { text-align: left; margin: 30px 0 0 60px; }
+.reveal .slides section .p3-concl3 .c3-logo { height: 110px; margin: 0 0 30px 0; }
+.reveal .slides section .p3-concl3 .c3-steps p { font-size: 44px; margin: 0 0 22px 0; color: $tc-brand-primary; }
+.reveal .slides section .p3-concl3 .c3-n { display: inline-block; width: 1.4em; color: $p3-grey; font-weight: 600; }
+.reveal .slides section .p3-concl3 .c3-what { color: #3d3330; font-weight: 400; font-size: 0.8em; }
+.reveal .slides section .p3-concl3 .c3-outlook { margin-top: 50px; }
+.reveal .slides section .p3-concl3 .c3-outlook p { font-size: 38px; margin: 0 0 12px 0; color: $tc-brand-primary; }
+.reveal .slides section .p3-concl3 .c3-outlook .req-tag { display: block; margin-bottom: 0.4em; }
+
+// Architectures / Pure functions: the code of each step in the clip's top band, right; what changed highlighted
+.reveal .slides section .p3-arch-code { position: absolute; right: 0; top: 150px; z-index: 2; display: grid; text-align: left; }
+.reveal .slides section .p3-arch-code > pre { grid-area: 1 / 1; align-self: start; margin: 0; width: auto; box-shadow: none;
+  font-family: "Fira Mono", monospace; font-size: 23px; line-height: 31px; color: #3d3330; background: #fbf8f6;
+  border-left: 5px solid $p3-brand; padding: 10px 18px; white-space: pre; }
+.reveal .slides section .p3-arch-code .new { background: #f3ddd5; color: $p3-brand; border-radius: 3px; }
+.reveal .slides section .p3-arch-code .del { text-decoration: line-through; text-decoration-thickness: 3px;
+  text-decoration-color: $p3-brand; color: #a39994; }
+.reveal .slides section .p3-arch-code .k { color: #0000ff; }
+.reveal .slides section .p3-arch-code .fn { color: #795e26; }   // functions (VS Code Light+, as the other code slides)
+.reveal .slides section .p3-arch-code .md { color: #267f99; }   // models
+.reveal .slides section .p3-arch-code .c { color: #8a7f7a; font-style: italic; }
+.reveal .slides section .p3-decl-code > pre { font-size: 26px; line-height: 35px; }
+
+// "cottax: one graph, many consumers": the graph paper's layers figure, left; four lines, right
+.reveal .slides section .p3-layers { display: grid; grid-template-columns: 760px 1fr; gap: 70px; align-items: center; margin-top: 30px; }
+.reveal .slides section .p3-layers .p3-layers-fig { width: 760px; height: auto; margin: 0; }
+.reveal .slides section .p3-layers-text { text-align: left; }
+.reveal .slides section .p3-layers-text p { font-size: 36px; margin: 0 0 34px 0; color: $p3-brand; line-height: 1.3; }
+.reveal .slides section .p3-layers-text .p3-lw { color: #3d3330; font-size: 0.82em; }

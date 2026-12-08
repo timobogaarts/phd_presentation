@@ -1,0 +1,24 @@
+<!-- Python in .sbg-code: pandoc leaves calls and keyword arguments untagged; wrap them in spans
+     (cl: a CapWords name of 4+ letters (not e.g. Jv), fu: another name followed by "(", at: a name directly followed by "=", as in f(n_theta=64)) for custom.scss to colour.
+     Comments and strings are left alone. -->
+<script>
+document.querySelectorAll('.sbg-code code').forEach(code => {
+  const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const parent = node.parentElement;
+    if (parent.matches('span.co, span.st, span.dv, span.fl, span.op, a')) return;
+    const next = node.nextSibling;
+    const kwarg = next && next.nodeType === 1 && next.matches('span.op') && next.textContent === '=';
+    let html = node.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/\b([A-Z][a-z]\w{2,})\b|\b([A-Za-z_]\w*)(?=\()/g,
+        (m, cl, fu) => cl ? `<span class="cl">${cl}</span>` : `<span class="fu">${fu}</span>`);
+    if (kwarg) html = html.replace(/\b([A-Za-z_]\w*)$/, '<span class="at">$1</span>');
+    if (html === node.textContent) return;
+    const tmp = document.createElement('span');
+    tmp.innerHTML = html;
+    node.replaceWith(...tmp.childNodes);
+  });
+});
+</script>

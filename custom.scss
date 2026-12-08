@@ -1,0 +1,385 @@
+/*-- scss:defaults --*/
+// Theme carried over from ~/defense/presentation/custom.scss (slide-specific rules left out).
+// Thesis palette (phdthesis/preamble.tex thumb colors)
+$thumb-I:   rgb(179, 53, 40);   // dark red
+$thumb-II:  rgb(196, 98, 72);   // terracotta
+$thumb-III: rgb(200, 130, 60);  // burnt orange
+$thumb-IV:  rgb(201, 163, 47);  // ocher yellow
+
+$body-bg: #ffffff;
+// cottax docs palette (cottax/docs/source/conf.py)
+$tc-brand-primary: #8f3e2e;  // headings, links
+$tc-brand-content: #a9482f;  // heading rule
+$tc-blue: #005b96;           // cottax docs blue accent
+
+$body-color: #3d3330;
+$link-color: $tc-brand-primary;
+$presentation-heading-color: $tc-brand-primary;
+$presentation-heading-font: "Fira Sans", sans-serif;
+$presentation-heading-text-transform: none;
+$presentation-heading-font-weight: 600;
+$font-family-sans-serif: "Fira Sans", sans-serif;
+$presentation-font-size-root: 40px;  // defense used 44px for a lay audience; a bit denser here
+
+/*-- scss:rules --*/
+@font-face { font-family: "Fira Sans"; src: url(fonts/FiraSans-Regular.otf); }
+@font-face { font-family: "Fira Sans"; src: url(fonts/FiraSans-Italic.otf); font-style: italic; }
+@font-face { font-family: "Fira Sans"; src: url(fonts/FiraSans-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: "Fira Sans"; src: url(fonts/FiraSans-Bold.otf); font-weight: bold; }
+
+// cottax docs h1 look: terracotta rule underneath
+.reveal h2 {
+  border-bottom: 2px solid $tc-brand-content;
+  padding-bottom: 0.2em;
+}
+
+// Section divider slides (`# Part` headings): same white background, larger, no rule
+.reveal .slides section.title-slide h1, .reveal h1 { color: $tc-brand-primary; }
+
+// tcolorbox look-alike: ::: {.tbox title="..."} (add .red for the research-question colour, .blue for cottax)
+.reveal .tbox {
+  --c: #{$thumb-III};
+  border: 1.2px solid var(--c);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 8%, white);
+  margin: 0.6em 0;
+  overflow: hidden;
+  > :not(.tbox-title) { padding: 0 0.6em; }
+}
+.reveal .tbox.red  { --c: #{$thumb-I}; }
+.reveal .tbox.blue { --c: #{$tc-blue}; }
+.reveal .tbox:not([title])::before { display: none; }      // ::: {.tbox} without a title: just the box
+.reveal .tbox::before {
+  content: attr(title);
+  display: block;
+  background: var(--c);
+  color: white;
+  font-weight: bold;
+  padding: 0.15em 0.6em;
+}
+
+// Captions as in the thesis: footnotesize, bold label
+.reveal .figure-caption, .reveal figcaption { font-size: 0.55em; color: #111; }
+
+.reveal .slide-number { font-family: "Fira Sans", sans-serif; color: #555; background: none; }
+.reveal table { font-size: 0.8em; }
+.reveal table th { border-bottom: 1.2px solid #111; }
+
+// Code (cottax / processax snippets)
+.reveal pre code { font-size: 0.75em; line-height: 1.35; max-height: 640px; }
+
+.reveal .quarto-title-block h1.title {
+  max-width: 90%;
+  margin-left: auto; margin-right: auto;    // max-width alone left-aligns the block
+  font-size: 1.8em;
+  text-wrap: balance;                       // no single orphaned word on the second line
+}
+.reveal .quarto-title-block .subtitle { color: $body-color; font-size: 0.9em; }
+
+// Small citation line at the bottom of a slide: [Bogaarts et al. 2026]{.cite}
+.reveal .cite { position: absolute; bottom: 10px; left: 0; font-size: 0.45em; color: #777; }
+
+/* Videos (Manim clips, see anim/): fit under the slide title (900px slide) and centre horizontally.
+   Clips are rendered 2304 x 936: the area below the title (1920 x 936 on this 1920 x 1080 deck) plus spare width at the sides.
+   Height fixed, sides cropped (cover); includes/full-bleed.html widens the box to the window via --bleed-w. */
+.reveal video.r-stretch, .reveal .r-stack video, .reveal .r-stack img.still {
+  display: block; height: 936px !important; max-width: none; max-height: none;
+  width: var(--bleed-w, 1920px) !important;
+  margin: 0 calc((1920px - var(--bleed-w, 1920px)) / 2) !important;
+  object-fit: cover; }
+
+/* Slide titles stay on top of the videos */
+.reveal .slides section > h2 { position: relative; z-index: 1; }
+.reveal .r-stack video, .reveal video.r-stretch { position: relative; z-index: 0; }
+
+/* A video fragment that is visible (first frame) before its click; the click plays it
+   (includes/fragment-video.html). Going back rewinds it to the first frame. */
+.reveal .slides section .fragment.play-on-click { opacity: 1; visibility: inherit; }
+
+/* Hard cut between two slides whose clips share a frame: put .seam-out on the first, .seam-in on the second. */
+.reveal .slides section.seam-out.past, .reveal .slides section.seam-in.present { transition: none !important; }
+
+/* No menu button (bottom left): the menu plugin stays (shortcut m), only its button is hidden. */
+.reveal .slide-menu-button { display: none !important; }
+
+/* Dense list slides: `## Title {.tight}`. Smaller text, less spacing between lines and between
+   fragment blocks (each `::: {.fragment}` around a list is its own list). */
+.reveal .slides section.tight {
+  font-size: 0.85em;
+  ul { margin-top: 0; margin-bottom: 0; }
+  li { line-height: 1.2; margin: 0; }
+  ul ul { font-size: 0.85em; color: #6b5f5a; }   // sub-items smaller and lighter
+  .fragment { margin-bottom: 0.3em; }
+}
+
+/* Stack of swapped visuals (`::: {.r-stack .fill}`): items span the full column, so width="100%" on an image means the
+   column width (a plain r-stack shrinks to its content). */
+.reveal .r-stack.fill { width: 100%; }
+.reveal .r-stack.fill > * { width: 100%; text-align: center; }
+.reveal .r-stack.fill img { max-width: 100%; }
+
+/* Text over a full-bleed clip: `::: {.over-video}` holds bullets in the clip's empty top band
+   (the defense clips leave ~230 px free at the top for phrases). Sits above the video. */
+.reveal .slides section .over-video {
+  position: absolute; left: 0; top: 150px; width: 100%; z-index: 2; margin: 0;
+  ul { margin-top: 0; }
+}
+
+/* PhD slide: the clip shrinks to the right on a click and keeps its last frame (one element, so no cut).
+   `.fragment.shrink` is a wrapper that is always visible; its fragment state only drives the transform. */
+.reveal .slides section .fragment.shrink {
+  opacity: 1 !important; visibility: inherit !important;
+  position: relative; width: 1920px; height: 936px;
+  transform-origin: 50% 50%;
+  transition: transform 1s ease !important;
+}
+.reveal .slides section .fragment.shrink.visible { transform: translate(470px, -245px) scale(0.55); }   // loop top level with the design problem
+
+/* The requirements, left of the shrunk clip */
+.reveal .slides section .req-list {
+  position: absolute; left: 0; top: 300px; width: 860px; z-index: 3; text-align: left;
+  > .fragment { margin-bottom: 0.6em; }
+  strong { color: $tc-brand-primary; font-weight: 600; }
+  .req-sub { color: $body-color; font-size: 0.82em; }
+  .tbox { font-size: 0.85em; margin-top: 1.2em; }
+}
+
+/* The design problem, top of the left column (above .req-list). While component n is the current click, only its
+   symbols keep colour (\class{eq-schema|eq-models|eq-integration}{...} in the formula); everything else greys out. */
+.reveal .slides section .req-prob {
+  position: absolute; left: 0; top: 165px; width: 1000px; z-index: 3; text-align: left;
+  font-size: 0.95em; line-height: 1.2; white-space: nowrap;
+  .req-tag { margin-bottom: 0.2em; font-size: 0.48em; }
+  p { margin: 0; }
+  mjx-container { color: $body-color; transition: color 0.6s ease; }
+  mjx-container [class^="eq-"], mjx-container [class*=" eq-"] { transition: color 0.6s ease; }
+}
+.reveal .slides section:has(.c-schema.current-fragment, .c-models.current-fragment, .c-integration.current-fragment) :is(.req-prob, .fig-lab) mjx-container,
+.reveal .slides section:has(.c-schema.current-fragment, .c-models.current-fragment, .c-integration.current-fragment) :is(.req-prob, .fig-lab) mjx-container [class*="eq-"] { color: #d8cfcb; }   // nested classes grey out too
+.reveal .slides section:has(.c-schema.current-fragment) :is(.req-prob, .fig-lab) mjx-container .eq-schema,
+.reveal .slides section:has(.c-models.current-fragment) :is(.req-prob, .fig-lab) mjx-container .eq-models,
+.reveal .slides section:has(.c-integration.current-fragment) :is(.req-prob, .fig-lab) mjx-container .eq-integration { color: $tc-brand-primary; }
+
+/* "Part I: Conclusions" (slide class .hl-schema): the formula and labels as on click 1 of the requirements slide,
+   statically; the done component in colour with a tick, the others grey; ticks on the requirements one per click. */
+.reveal .slides section.hl-schema :is(.req-prob, .fig-lab) mjx-container,
+.reveal .slides section.hl-schema :is(.req-prob, .fig-lab) mjx-container [class*="eq-"] { color: #d8cfcb; }
+.reveal .slides section.hl-schema :is(.req-prob, .fig-lab) mjx-container .eq-schema { color: $tc-brand-primary; }
+// "Part II: Conclusions": the same with the models' symbols
+.reveal .slides section.hl-models :is(.req-prob, .fig-lab) mjx-container,
+.reveal .slides section.hl-models :is(.req-prob, .fig-lab) mjx-container [class*="eq-"] { color: #d8cfcb; }
+.reveal .slides section.hl-models :is(.req-prob, .fig-lab) mjx-container .eq-models { color: $tc-brand-primary; }
+.reveal .slides section .req-list {
+  .c-done, .c-todo { margin-bottom: 0.6em; }
+  .c-todo strong { color: #d8cfcb; }
+  .c-todo .part-tag { background: #e6ddd9; }
+}
+.reveal .slides section .req-check {
+  display: inline-block; margin-left: 0.35em; color: #4a8f3f; font-weight: 700;
+  &.partly { color: $thumb-III; }
+}
+.reveal .slides section .req-cross > p { margin: 0 0 0.5em; }
+.reveal .slides section .req-cross .req-item { margin-bottom: 0.45em;
+  p { margin: 0; }
+  .req-note { display: block; color: #8a7f7a; font-size: 0.6em; line-height: 1.3; margin-left: 0.2em; } }
+
+/* "Part II – models: neutronics": the bullets left of the chart (anim/tradeoff_en.py leaves the left ~700 px free) */
+.reveal .slides section .nt-bullets {
+  position: absolute; left: 0; top: 200px; width: 640px; z-index: 3; text-align: left;
+  ul { margin: 0 0 0.6em; } li { margin-bottom: 0.2em; } ul ul { margin: 0.2em 0 0 1.1em; } ul ul li { font-size: 0.85em; }
+}
+
+/* theta and f, g on the shrunk loop (positions in slide px, set inline); they fade in once the shrink has settled */
+.reveal .slides section .fig-lab {
+  position: absolute; z-index: 4; transform: translateX(-50%); font-size: 0.8em; white-space: nowrap; width: max-content;
+  &.fragment { transition: opacity 0.5s ease 0.8s !important; }
+  mjx-container { color: $body-color; transition: color 0.6s ease; }
+}
+
+/* A slide title that changes on a click: `## [old]{.fragment .fade-out fragment-index=n}[new]{.fragment .title-swap fragment-index=n}`;
+   the new one sits on top of the old one (h2 is position: relative). */
+.reveal .slides section h2 .title-swap { position: absolute; left: 0; bottom: 0.2em; white-space: nowrap; }
+
+/* Requirements slide: the components (.req-list) and, under them, the requirements across all three (.req-cross),
+   both in the left column next to the shrunk clip. Small caps labels above both (.req-tag). */
+.reveal .slides section .req-tag {
+  display: block; font-size: 0.55em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: $thumb-III; margin-bottom: 0.5em;
+}
+.reveal .slides section .req-cross {
+  position: absolute; left: 0; top: 595px; width: 860px; z-index: 3; text-align: left;
+  > .fragment { margin-bottom: 0.5em; }
+  strong { color: $tc-brand-primary; font-weight: 600; display: block; }
+  .req-sub { display: block; color: #8a7f7a; font-size: 0.6em; line-height: 1.3; white-space: pre; }   // one grey line each
+}
+
+/* "Requirements for integrated design" opens on the loop already shrunk: same transform as .fragment.shrink.visible,
+   static (the slide before ends in that state). */
+.reveal .slides section .shrink.shrunk {
+  position: relative; width: 1920px; height: 936px;
+  transform-origin: 50% 50%; transform: translate(470px, -245px) scale(0.55);
+}
+
+/* Roadmap labels next to the components: [Part I]{.part-tag} */
+.reveal .slides section .part-tag {
+  display: inline-block; vertical-align: 0.15em; margin-left: 0.6em;
+  padding: 0.1em 0.55em; border-radius: 0.3em;
+  font-size: 0.5em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: white; background: $thumb-III;
+}
+/* jax-sbgeom slide: the formulas build up in the left column, under the bullet list, next to the clip */
+// jax-sbgeom: the header line and the steps are one column left of the clips (the stellarator sits top right), same
+// font size and bullet offset; the steps start right under the header
+.reveal .slides section .over-video.geo-head { width: 880px; font-size: 0.8em; }
+.reveal .slides section .geo-steps {
+  position: absolute; left: 0; top: 270px; width: 880px; z-index: 2; text-align: left; font-size: 0.8em;
+  ul { margin: 0.25em 0 0.05em 1em; }                // = the header list's offset (reveal's ul margin-left: 1em)
+  p { margin: 0.1em 0 0.1em 2.2em; }                 // the formulas: under the labels' text
+}
+/* jax-sbgeom in code: smaller code, the pytree printout plain */
+.reveal .slides section .sbg-code pre code { font-size: 1.12em; line-height: 1.45; max-height: none; color: #3d3330; }
+// python colours from the deck palette (pandoc's token classes; the github style leaves most of it black)
+// VS Code's Light+ colours (pandoc's token classes; calls, classes and keyword arguments tagged by
+// includes/code-tokens.html)
+.reveal .sbg-code code span.kw { color: #0000ff; }                                  // keywords (def, lambda)
+.reveal .sbg-code code span.cf { color: #af00db; }                                  // control flow (for, in, return)
+.reveal .sbg-code code span.st { color: #a31515; }                                  // strings
+.reveal .sbg-code code span.dv, .reveal .sbg-code code span.fl { color: #098658; }  // numbers
+.reveal .sbg-code code span.co { color: #008000; font-style: normal; }              // comments
+.reveal .sbg-code code span.op { color: #3d3330; }
+.reveal .sbg-code code span.fu, .reveal .sbg-code code span.bu { color: #795e26; }  // functions
+.reveal .sbg-code code span.cl { color: #267f99; }                                  // classes
+.reveal .sbg-code code span.at { color: #001080; }                                  // keyword arguments
+// pytree printouts: types (Light+ class teal), static integers (Light+ number green), the differentiable arrays
+// (deck orange, bold: the one thing to look at), absent gradients (grey)
+.reveal .sbg-grad .t { color: #267f99; }
+.reveal .sbg-grad .s { color: #098658; }
+.reveal .sbg-grad .d { color: #c8823c; font-weight: 600; }
+.reveal .sbg-grad .n { color: #a8a09c; }
+// "jax-sbgeom -> jax-sn in code": reveal's line highlighting (needs line numbers in pandoc's output), numbers hidden
+.reveal .slides section .sbg-chain pre.numberSource { margin-left: 0; padding-left: 0; border-left: none; }
+.reveal .slides section .sbg-chain pre.numberSource code > span { left: 0; padding-left: 0; }
+.reveal .slides section .sbg-chain pre.numberSource code > span > a:first-child::before { display: none; }
+.reveal .slides section .sbg-chain { margin-top: 20px; }
+.reveal .slides section .sbg-chain pre code { font-size: 1.0em; }
+// the gradient slide: smaller code, the gradient pytree under it
+.reveal .slides section .sbg-small pre code { font-size: 0.92em; line-height: 1.4; }
+.reveal .slides section .sbg-grad pre { margin: 0.4em 0 0; padding: 0.6em 0.8em; background: #f7f3f1; box-shadow: none;
+  font-family: monospace; font-size: 0.6em; line-height: 1.5; color: #3d3330; width: fit-content; white-space: pre; }
+.reveal .slides section .sbg-grad p { margin: 0.5em 0 0; font-size: 0.6em; color: #8a7f7a; }
+.reveal .slides section .sbg-grad .sbg-pair { display: flex; gap: 24px; align-items: flex-start; }
+.reveal .slides section .sbg-grad .sbg-pair pre + pre { font-size: 0.47em; line-height: 1.4; }
+
+// "Any parametrisation -> a reactor": the pytree, an arrow labelled jax-sbgeom, the stellarator
+.reveal .slides section .sbg-flow { display: flex; align-items: center; gap: 28px; margin-top: 120px; }
+.reveal .slides section .sbg-flow pre { margin: 0; padding: 0.6em 0.8em; background: #f7f3f1; box-shadow: none;
+  font-family: monospace; font-size: 0.44em; line-height: 1.5; color: #3d3330; width: fit-content; white-space: pre;
+  flex: 0 0 auto; }
+.reveal .slides section .sbg-flow img { flex: 1 1 0; min-width: 0; margin: 0; }
+.reveal .slides section .sbg-flow .sbg-arrow { flex: 0 0 auto; position: relative; width: 160px; padding-bottom: 18px;
+  text-align: center; font-size: 0.6em; color: #3d3330; border-bottom: 4px solid #3d3330; }
+.reveal .slides section .sbg-flow .sbg-arrow::after { content: ""; position: absolute; right: -4px; bottom: -14px;
+  border: 12px solid transparent; border-left: 18px solid #3d3330; border-right: 0; }
+.reveal .slides section .sbg-flow .sbg-arrow p { margin: 0; }
+.reveal .sbg-flow .t { color: #267f99; }
+.reveal .sbg-flow .s { color: #098658; }
+.reveal .sbg-flow .d { color: #c8823c; font-weight: 600; }
+
+// "Forward and reverse mode": one caption per clip, stacked in the clip's top band
+// tight: seven lines have to fit above the clip's diagram (theta label at ~500 px)
+.reveal .slides section .ad-caps { font-size: 0.6em; top: 140px; line-height: 1.2; }
+.reveal .slides section .ad-caps p { margin: 0 0 0.05em; }
+// "Forward and reverse mode", last click: the thesis's gradient_comp, top right over the clip's empty band
+.reveal .slides section .ad-fig { position: absolute; left: 980px; top: 140px; width: 880px; z-index: 3;
+  background: white; }
+.reveal .slides section .ad-fig img { width: 100%; margin: 0; display: block; max-width: none; max-height: none; }
+.reveal .slides section .ad-fig img.fragment { position: absolute; left: 0; top: 0; background: white; }   // full version over stage 1
+.reveal .slides section .ad-caps { max-width: 860px; }
+// method names in a fixed-width box, so their counts (n / n / m + 1) line up
+.reveal .slides section .ad-caps .ad-lab { display: inline-block; width: 10.5em; }
+// "Solving" rows under the design problem (the continuation slide): sub-rows of gradient-based indented
+.reveal .slides section .ad-caps.solve { top: 262px; font-size: 0.56em; line-height: 1.15; max-width: 900px;
+  .ad-lab { white-space: nowrap; width: 370px; }
+  .ad-pass { display: inline-block; white-space: nowrap; width: 230px; }     // column "per gradient"
+  .ad-sub { padding-left: 30px; .ad-lab { width: 340px; } }                 // 30 + 340 = 370: columns line up
+  .ad-note { color: #8a7f7a; }
+  // header row: "Solving" and the two column headers, small caps like .req-tag
+  .ad-head { font-size: 0.8em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: $thumb-III;
+    margin-bottom: 0.3em;
+    .ad-lab { width: 370px; } .ad-pass { width: 230px; } }
+}
+// on that slide the plot is a bit smaller, to give the table room
+.reveal .slides section .ad-fig.late { left: 1120px; width: 740px; }
+// the plot waits until grad_free has moved the loop out of the top right
+.reveal .slides section .ad-fig.late.visible { transition-delay: 1.6s !important; }
+// the gradient clips 50 px lower on that slide, to make room for the rows above their theta label (bottom still fits)
+.reveal .slides section .r-stack.clip-down { transform: translateY(50px); }
+// its conclusion, under the plot (right)
+.reveal .slides section .ad-concl { position: absolute; left: 1150px; top: 500px; z-index: 3; font-size: 0.6em; line-height: 1.25;
+  margin: 0; padding: 0.45em 0.2em;
+  p { margin: 0; } }
+
+// benchmark slides (Part II): a wide thesis figure, labels over its panels, a row of numbers under it
+.reveal .slides section .bench-wide { position: absolute; left: 0; top: 190px; width: 1728px;
+  img { width: 100%; max-width: none; max-height: none; margin: 0; }
+  .bench-lab { position: absolute; top: -10px; font-size: 0.8em; font-weight: 600; color: #3d3330; background: white; padding: 0 0.2em; }
+}
+.reveal .slides section .bench-left { position: absolute; left: 0; top: 210px; width: 1000px; img { width: 100%; max-width: none; max-height: none; margin: 0; } }
+.reveal .slides section .bench-right { position: absolute; left: 1010px; top: 170px; width: 760px; img { width: 100%; max-width: none; max-height: none; margin: 0; } }
+.reveal .slides section .bench-stats { position: absolute; left: 0; top: 760px; width: 1728px; display: flex; gap: 90px;
+  font-size: 0.75em; color: #3d3330;
+  p { display: flex; gap: 90px; margin: 0; }
+  .stat .num { display: block; font-size: 2em; font-weight: 600; color: #4a8f3f; line-height: 1.1; }
+  .stat .note { color: #8a7f7a; font-size: 0.8em; }
+  .lead { align-self: flex-end; color: #8a7f7a; width: 190px; line-height: 1.2; }
+  .stat.cost .num { color: #3d3330; }
+}
+
+// "On computational cost": three rows compared to Monte Carlo (- / +- / +), then the conclusion cards
+.reveal .slides section .mc-cmp { position: absolute; left: 0; top: 440px; width: 1728px; text-align: left;
+  > p { margin: 0 0 0.5em; } .req-tag { font-size: 0.5em; }
+  .mc-row { display: flex; align-items: baseline; gap: 0.6em; margin: 0 0 0.55em; font-size: 0.8em; color: #3d3330;
+    p { margin: 0; display: flex; align-items: baseline; gap: 0.6em; }
+    .mc-mark { display: inline-block; width: 1.5em; height: 1.5em; border-radius: 50%; text-align: center; line-height: 1.5em;
+      color: white; font-weight: 700; flex: none; align-self: center; }
+    .what { font-weight: 600; width: 6.5em; flex: none; }
+    .why { color: #5e5450; } }
+  .mc-row.worse .mc-mark { background: #b33528; }
+  .mc-row.mixed .mc-mark { background: #c8823c; }
+  .mc-row.better .mc-mark { background: #4a8f3f; }
+}
+.reveal .slides section .cost-when { position: absolute; left: 0; top: 730px; width: 1728px; text-align: left;
+  > p { margin: 0 0 0.4em; } .req-tag { font-size: 0.5em; }
+  .when-cards { display: flex; gap: 40px; }
+  .when-card { flex: 1; padding: 0.55em 0.9em 0.65em; border-radius: 10px; font-size: 0.7em; line-height: 1.35; color: #3d3330;
+    p { margin: 0; } p:first-child { margin-bottom: 0.3em; font-size: 1.05em; }
+    .icon { display: inline-block; width: 1.4em; height: 1.4em; margin-right: 0.35em; border-radius: 50%; text-align: center;
+      line-height: 1.4em; color: white; font-weight: 700; font-size: 0.9em; } }
+  // the two cards styled alike (author 2026-12-07: different applications, neither is the better one)
+  .when-card.yes, .when-card.no { flex: 1.6; background: #f6f1ef; border-left: 6px solid #c8823c; .icon { background: #c8823c; }
+    strong { color: #3d3330; } }
+}
+.reveal .slides section .cost-text { position: absolute; left: 0; top: 190px; width: 950px; text-align: left; font-size: 0.8em;
+  > p { margin: 0 0 0.3em; } .req-tag { font-size: 0.55em; }
+  ul { margin: 0 0 0 1.1em; } li { margin: 0.25em 0; } }
+.reveal .slides section .cost-mc { position: absolute; left: 1050px; top: 190px; width: 678px; text-align: left; font-size: 0.7em;
+  > p { margin: 0 0 0.3em; } .req-tag { font-size: 0.63em; }
+  table { width: 100%; margin: 0; border-collapse: collapse; }
+  th, td { padding: 0.25em 0.6em; border-bottom: 1px solid #e6ddd9; }
+  th { font-weight: 600; color: #8a7f7a; }
+  td:first-child { color: #8a7f7a; }
+  strong { color: #4a8f3f; } }
+// "Gradient-based blanket design optimisation": the problem on top, a large figure box (available space -> thickness
+// animation -> OpenMC fast flux), one row of numbers under it (two rows stacked, one per click). The video opts out of
+// the full-bleed clip rule above (it is a 1728 x 560 matplotlib render, not a 2304 x 936 Manim clip).
+.reveal .slides section .opt-prob { position: absolute; left: 0; top: 165px; width: 1728px; text-align: center; font-size: 0.85em; p { margin: 0; } }
+.reveal .slides section .opt-figs { position: absolute; left: 0; top: 235px; width: 1728px; height: 780px;
+  > img, > video { width: 1728px !important; max-width: none; max-height: none; object-fit: contain; margin: 0 !important;
+    align-self: start; }
+  > img { height: 560px !important; }
+  > img.tall { height: 780px !important; }
+  > video { height: 780px !important; } }
+.reveal .slides section .opt-param { width: 100%; justify-self: stretch; font-size: 0.75em; color: #3d3330; text-align: left; p { margin: 0; }
+  .req-tag { margin-right: 0.5em; } .hl { font-weight: 700; color: #4a8f3f; } }
+.reveal .slides section .opt-stats { position: absolute; left: 0; top: 830px; width: 1728px;
+  .bench-stats { position: static; } }

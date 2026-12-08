@@ -1,0 +1,21 @@
+<script>
+// Chained stacks: in an `.r-stack.chain`, a clip that finishes playing shows the next clip of the
+// same stack, so one click starts the whole sequence. The last clip stays on screen. A clip with
+// class "click" waits for a click instead (the chain stops before it).
+// Rehearsal aid: press "a" to toggle auto-advance everywhere. While on, any fragment video that
+// finishes triggers the next fragment/slide, so the whole deck plays through.
+window.addEventListener('load', () => {
+  let auto = false;
+  Reveal.addKeyBinding({ keyCode: 65, key: 'A', description: 'Toggle auto-advance of videos' }, () => {
+    auto = !auto;
+    console.log('[autoplay]', auto ? 'on' : 'off');
+  });
+  document.querySelectorAll('.reveal video.fragment').forEach(v => {
+    v.addEventListener('ended', () => {
+      if (!v.classList.contains('current-fragment')) return;
+      const chained = v.closest('.r-stack.chain') && v.nextElementSibling?.matches('video.fragment:not(.click)');
+      if (auto || chained) Reveal.next();
+    });
+  });
+});
+</script>

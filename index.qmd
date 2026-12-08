@@ -1,0 +1,1013 @@
+---
+title: "Differentiable neutronics & multidisciplinary analysis and optimisation"
+author: "Timo Bogaarts"
+date: 2026-12-09
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    theme: [default, custom.scss, part3.scss]
+    slide-number: c/t
+    width: 1920
+    height: 1080
+    transition: fade
+    html-math-method: mathjax
+    code-line-numbers: false
+    highlight-style: github
+    resources: [fonts/, videos/, figures/]
+    include-after-body: [includes/video-nocache.html, includes/fragment-video.html, includes/full-bleed.html, includes/autoplay.html, includes/code-tokens.html]
+---
+## Personal {.tight}
+
+::: {.fragment}
+- Bachelor/master:
+  - TU Eindhoven 
+  - Applied Physics & Nuclear Fusion
+:::
+
+::: {.fragment}
+- Internship:    
+  - Tokamak Energy
+  - ECRH/scenario modeling
+:::
+
+::: {.fragment}
+- Master thesis: 
+  - IPP Garching
+  - JOREK fast-particle development
+:::
+
+::: {.fragment}
+- PhD thesis:    
+  - TU Eindhoven
+  - Parametric stellarator geometry
+  - Differentiable neutronics 
+  - Integrated design  
+:::
+
+## Internship (2021)
+
+:::: {.columns}
+::: {.column width="45%"}
+::: {.fragment fragment-index=1}
+- Integrated modeling for ST40/future devices
+:::
+::: {.fragment fragment-index=2}
+- ASTRA ⇔ GENRAY / CQL3D coupling
+- Create reference scenarios for ST40
+:::
+:::
+::: {.column width="55%"}
+::: {.fragment fragment-index=2}
+![](figures/genray_astra.png){width="100%"}
+:::
+:::
+::::
+
+## Master thesis (2022)
+
+:::: {.columns}
+::: {.column width="35%"}
+- Extended JOREK kinetic particles module for EP-physics
+
+::: {.fragment fragment-index=1}
+- Full MHD and full-orbit EP
+:::
+
+::: {.fragment fragment-index=2}
+- Phase-space diagnostics (resonances)
+:::
+
+::: {.fragment fragment-index=3}
+- Applied to:
+  - Toroidal Alfven Modes
+  - ASDEX-Upgrade discharge
+:::
+:::
+
+::: {.column width="65%"}
+::: {.r-stack .fill}
+::: {.fragment .fade-in-then-out fragment-index=1}
+$$
+\rho\left(\frac{\partial \mathbf{V}}{\partial t} + \mathbf{V}\cdot\nabla\mathbf{V}\right) + \nabla p - \mathbf{J}_t \times \mathbf{B} = -\underline{\left(\nabla\cdot\mathbf{\Pi}_h\right)_\perp}
+$$
+:::
+::: {.fragment .fade-in-then-out fragment-index=2}
+![](figures/phase-space.png){height="620"}
+:::
+::: {.fragment fragment-index=3}
+![](figures/EPM_asdex.png){width="100%"}
+
+::: {.fragment fragment-index=4}
+![](figures/aug_nled_experimental.png){height="430"}
+:::
+:::
+:::
+:::
+::::
+
+## [PhD (2022-2026)]{.fragment .fade-out fragment-index=4}[Integrated design: an optimisation problem]{.fragment .title-swap fragment-index=4 data-id="t-prob"} {auto-animate=true}
+
+::: {.over-video .fragment .fade-out fragment-index=4}
+```{=html}
+<ul>
+<li class="fragment" data-fragment-index="1">Overarching goal: enabling <em>efficient</em> stellarator reactor design
+  <ul>
+  <li class="fragment" data-fragment-index="2">Focus detailed design on promising areas of design space</li>
+  <li class="fragment" data-fragment-index="3">Reduced-fidelity integrated modeling to identify them </li>
+  </ul>
+</li>
+</ul>
+```
+:::
+
+```{=html}
+<div class="fragment shrink" data-fragment-index="4">
+<div class="r-stack">
+  <video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/integrated_design.mp4"></video>
+</div>
+</div>
+<div class="fig-lab fragment" data-fragment-index="4" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab fragment" data-fragment-index="4" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+```
+
+::: {.req-prob .fragment fragment-index=4 data-id="prob"}
+[Design problem]{.req-tag}
+
+$\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0$
+:::
+
+## [Integrated design: an optimisation problem]{data-id="t-prob"} {auto-animate=true}
+
+::: {.req-prob data-id="prob"}
+[Design problem]{.req-tag}
+
+$\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0$
+:::
+
+::: {.over-video .ad-caps .solve}
+::: {.ad-head}
+[Method]{.ad-lab}[[per iteration]{.ad-pass}[total]{}]{.fragment fragment-index=1}
+:::
+
+::: {.fragment fragment-index=1}
+[**Gradient-free**]{.ad-lab}[1 evaluation]{.ad-pass}$\approx n^{2.5}$
+:::
+::: {.fragment fragment-index=2}
+[**Gradient-based**]{.ad-lab}[$m \times n$ Jacobian]{.ad-pass}$\approx\ ?$
+:::
+::: {.fragment .ad-sub fragment-index=3}
+[Finite differences]{.ad-lab}[$n$ passes]{.ad-pass}$\approx n^{1.7}$
+:::
+::: {.fragment .ad-sub fragment-index=4}
+[Forward mode (JVP)]{.ad-lab}[$n$ passes]{.ad-pass}[as finite differences]{.ad-note}
+:::
+::: {.fragment .ad-sub fragment-index=5}
+[Reverse mode (VJP)]{.ad-lab}[$m + 1$ passes]{.ad-pass}$\approx n^{0.8}$
+:::
+:::
+
+::: {.r-stack .clip-down}
+<video class="fragment play-on-click" data-fragment-index="1" muted playsinline preload="auto" src="videos/grad_free.mp4"></video>
+<video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/grad_setup.mp4"></video>
+<video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/grad_fd.mp4"></video>
+<video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/grad_jvp.mp4"></video>
+<video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/grad_vjp.mp4"></video>
+:::
+
+```{=html}
+<div class="ad-fig late fragment" data-fragment-index="1">
+  <img src="figures/gradient_comp_slide_1.svg" alt="Function evaluations vs number of design variables: gradient-free">
+  <img class="fragment" data-fragment-index="3" src="figures/gradient_comp_slide_2.svg" alt="Function evaluations vs number of design variables: gradient-free and finite differences">
+  <img class="fragment" data-fragment-index="5" src="figures/gradient_comp_slide.svg" alt="Function evaluations vs number of design variables: gradient-free, finite differences, AD (reverse mode); the gap between finite differences and AD marked as forward vs reverse mode">
+</div>
+```
+
+::: {.ad-concl .tbox .fragment fragment-index=6}
+Design: $n \gg m$ → prefer reverse mode
+
+**Requirement**: every function defines its VJP!
+:::
+
+## Requirements for integrated design {auto-animate=true}
+
+```{=html}
+<div class="shrink shrunk">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video class="fragment" data-fragment-index="1" muted playsinline preload="auto" src="videos/integrated_schema.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/integrated_models.mp4"></video>
+  <video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/integrated_integration.mp4"></video>
+  <video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/integrated_all.mp4"></video>
+</div>
+</div>
+<div class="fig-lab" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+```
+
+::: {.req-prob data-id="prob"}
+[Design problem]{.req-tag}
+
+$\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0$
+:::
+
+::: {.req-list}
+[Components]{.req-tag .fragment fragment-index=1}
+
+::: {.fragment .c-schema fragment-index=1}
+**1 · Schema & parametrisation** [Part I]{.part-tag}
+:::
+::: {.fragment .c-models fragment-index=2}
+**2 · Models** [Part II]{.part-tag}
+:::
+::: {.fragment .c-integration fragment-index=3}
+**3 · Integration** [Part III]{.part-tag}
+:::
+:::
+
+::: {.req-cross}
+[Requirements]{.req-tag .fragment fragment-index=4}
+
+::: {.fragment fragment-index=4}
+**Efficiently differentiable**
+:::
+
+::: {.fragment fragment-index=5}
+**Medium fidelity**
+:::
+::: {.fragment fragment-index=6}
+**Flexible**
+:::
+
+:::
+
+# Part I — Parametric Stellarator geometry
+
+::: {.fragment fragment-index=1}
+
+:::
+
+## jax-sbgeom
+
+::: {.over-video .geo-head}
+- Differentiable parametric stellarator geometry in JAX, with volume/surface structured meshes
+:::
+
+::: {.geo-steps}
+::: {.fragment fragment-index=1}
+- Fourier representation & offset surfaces:
+
+$R = \sum_{mn} R_{mn} \cos(m\theta - n N_{fp} \varphi)$
+
+$Z = \sum_{mn} Z_{mn} \sin(m\theta - n N_{fp} \varphi)$
+:::
+::: {.fragment fragment-index=2}
+$\mathbf{r}_i(\theta, \varphi) = \mathbf{r}_{\text{LCFS}}(\theta, \varphi) + d_i(\theta, \varphi)\, \hat{\mathbf{n}}(\theta, \varphi)$
+:::
+::: {.fragment fragment-index=3}
+- Finite size coils through flexible frames
+:::
+::: {.fragment fragment-index=4}
+$\mathbf{r}(s, u, v) = \mathbf{r}_c(s) + u\, \mathbf{e}_1(s) + v\, \mathbf{e}_2(s)$
+:::
+::: {.fragment fragment-index=5}
+- Coil winding surface through the coils; ray tracing along $\hat{\mathbf{n}}$ gives the space $d_{\text{cws}}(\theta, \varphi)$
+:::
+:::
+
+::: {.r-stack}
+<video class="fragment" data-fragment-index="1" muted playsinline preload="auto" src="videos/geometry_plasma.mp4"></video>
+<video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/geometry_layers.mp4"></video>
+<video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/geometry_coils.mp4"></video>
+<video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/geometry_frames.mp4"></video>
+<video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/geometry_cws.mp4"></video>
+:::
+
+## jax-sbgeom in code
+
+::: {.sbg-code .sbg-small}
+```python
+plasma = FluxSurfaceNormalExtendedNoPhi.from_hdf5("helias5.h5")             # VMEC Fourier surface
+
+class Blanket(eqx.Module):
+    plasma : FluxSurfaceNormalExtendedNoPhi
+    c_bz   : jnp.ndarray                       # breeding zone thickness: (10, 10) periodic B-spline coefficients
+    d      : jnp.ndarray                       # first wall, shield, vessel thickness (m)
+
+    def surface(self):                         # the layers' outer sides at s = 2, 3, 4, 5
+        bz = periodic_bspline_2d_vec(theta, phi, self.c_bz, 3, 3, period_phi=2 * jnp.pi / self.plasma.nfp)
+        t  = jnp.stack(jnp.broadcast_arrays(self.d[0], bz, self.d[1], self.d[2]))          # thickness of each layer
+        return FluxSurfaceExtendedDistanceMatrix(self.plasma, jnp.cumsum(t, axis=0))
+
+def breeding_zone_volume(blanket):
+    mesh = mesh_tetrahedra(blanket.surface(), jnp.array([2.0, 3.0]), ToroidalExtent.full_module(blanket.plasma), 40, 60)
+    return blanket.plasma.nfp * volume_of_mesh(*mesh)
+
+blanket = Blanket(plasma, c_bz=jnp.full((10, 10), 0.5, dtype=float), d=jnp.array([0.1, 0.3, 0.2]))
+grads   = eqx.filter_grad(breeding_zone_volume)(blanket)
+```
+:::
+
+::: {.sbg-grad .fragment fragment-index=1}
+::: {.sbg-pair}
+<pre><span class="t">Blanket</span>(
+  plasma=<span class="t">FluxSurfaceNormalExtendedNoPhi</span>(
+    data=<span class="t">FluxSurfaceData</span>(Rmnc=<span class="d">f64[401,288]</span>, Zmns=<span class="d">f64[401,288]</span>),
+    modes=<span class="t">FluxSurfaceModes</span>(mpol_vector=<span class="n">None</span>, ntor_vector=<span class="n">None</span>),
+    settings=<span class="t">FluxSurfaceSettings</span>(mpol=<span class="n">None</span>, ntor=<span class="n">None</span>, nfp=<span class="n">None</span>)
+  ),
+  c_bz=<span class="d">f64[10,10]</span>,
+  d=<span class="d">f64[3]</span>
+)</pre>
+<pre><span class="n">&gt;&gt;&gt;</span> grads.d
+Array([<span class="d">425.8</span>,   <span class="d">0.</span> ,   <span class="d">0.</span> ])
+<span class="n">&gt;&gt;&gt;</span> grads.c_bz
+Array([[29.7, 29. , 26.6, 24.5, 24.1, 24.2, 23.5, 25. , 27.4, 29.3],
+       [31.6, 32.9, 31.6, 28.7, 25.4, 24.5, 25. , 24.5, 25.4, 28.7],
+       [26.6, 29. , 29.7, 29.3, 27.4, 25. , 23.5, 24.2, 24.1, 24.5],
+       [23.8, 24.2, 24.7, 25.4, 25.5, 25.1, 23.4, 22.1, 22.5, 23.6],
+       [24. , 24.1, 22.4, 21.5, 21.8, 23. , 24. , 24. , 22.9, 23. ],
+       [24.3, 24.7, 23.7, 21.5, 19.5, 19.3, 20.6, 22.8, 23.9, 24.3],
+       [24.4, 24.7, 24.4, 23.8, 21.9, 19.7, 18.7, 19.7, 21.9, 23.8],
+       [23.7, 24.7, 24.3, 24.3, 23.9, 22.8, 20.6, 19.3, 19.5, 21.5],
+       [22.4, 24.1, 24. , 23. , 22.9, 24. , 24. , 23. , 21.8, 21.5],
+       [24.7, 24.2, 23.8, 23.6, 22.5, 22.1, 23.4, 25.1, 25.5, 25.4]])</pre>
+:::
+
+:::
+
+## Any parametrisation → a reactor
+
+::: {.sbg-flow}
+<pre><span class="t">Stellarator</span>(
+  plasma=<span class="t">FluxSurfaceNormalExtendedNoPhi</span>(
+    data=<span class="t">FluxSurfaceData</span>(Rmnc=<span class="d">f64[401,288]</span>, Zmns=<span class="d">f64[401,288]</span>),
+    modes=<span class="t">FluxSurfaceModes</span>(mpol_vector=<span class="s">i64[288]</span>, ntor_vector=<span class="s">i64[288]</span>),
+    settings=<span class="t">FluxSurfaceSettings</span>(mpol=<span class="s">11</span>, ntor=<span class="s">12</span>, nfp=<span class="s">5</span>)
+  ),
+  blanket=<span class="t">Blanket</span>(c_bz=<span class="d">f64[10,10]</span>, d=<span class="d">f64[3]</span>),
+  coils=<span class="t">FiniteSizeCoilSet</span>(
+    coils=<span class="t">FiniteSizeCoil</span>(
+      coil=<span class="t">FourierCoil</span>(fourier_cos=<span class="d">f64[50,50,3]</span>, fourier_sin=<span class="d">f64[50,50,3]</span>, centre_i=<span class="d">f64[50,3]</span>),
+      finite_size_method=<span class="t">RotationMinimizedFrame</span>(radial_vectors_i=<span class="d">f64[50,100,3]</span>)
+    )
+  )
+)</pre>
+
+::: {.sbg-arrow}
+jax-sbgeom
+:::
+
+![](figures/geometry_mesh.png)
+:::
+
+## Part I: Conclusions {.hl-schema}
+
+```{=html}
+<div class="shrink shrunk">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video data-autoplay muted playsinline preload="auto" src="videos/integrated_schema.mp4"></video>
+</div>
+</div>
+<div class="fig-lab" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+```
+
+::: {.req-prob}
+[Design problem]{.req-tag}
+
+$\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0$
+:::
+
+::: {.req-list}
+[Components]{.req-tag}
+
+::: {.c-done}
+**1 · Schema & parametrisation** [Part I]{.part-tag} [~]{.req-check .partly}
+:::
+::: {.c-todo}
+**2 · Models** [Part II]{.part-tag}
+:::
+::: {.c-todo}
+**3 · Integration** [Part III]{.part-tag}
+:::
+:::
+
+::: {.req-cross}
+[Requirements]{.req-tag}
+
+::: {.req-item}
+**Efficiently differentiable [✓]{.req-check .fragment fragment-index=1}**
+[– fully JAX]{.req-note .fragment fragment-index=1}
+:::
+::: {.req-item}
+**Medium fidelity [~]{.req-check .partly .fragment fragment-index=3}**
+[– e.g. no ports / supports]{.req-note .fragment fragment-index=3}
+:::
+::: {.req-item}
+**Flexible [✓]{.req-check .fragment fragment-index=2}**
+[– arbitrary parameters]{.req-note .fragment fragment-index=2}
+:::
+:::
+
+## Part II – models: neutronics
+
+::: {.nt-bullets}
+::: {.fragment fragment-index=1}
+- Stochastic:
+  - Computationally intensive 
+  - Not differentiable 
+:::
+::: {.fragment fragment-index=2}
+- Analytical formulas:
+  - Not accurate enough
+:::
+
+::: {.fragment fragment-index=3}
+- => Develop new model
+  
+:::
+
+:::
+
+::: {.r-stack}
+<video class="fragment" data-fragment-index="1" muted playsinline preload="auto" src="videos/tradeoff_mc.mp4"></video>
+<video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/tradeoff_analytic.mp4"></video>
+<video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/tradeoff_goal.mp4"></video>
+:::
+
+## Discretising the transport equation
+
+::: {.r-stack}
+<video data-autoplay muted playsinline preload="auto" src="videos/disc_cont.mp4"></video>
+<video class="fragment" data-fragment-index="1" muted playsinline preload="auto" src="videos/disc_energy.mp4"></video>
+<video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/disc_harmonics.mp4"></video>
+<video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/disc_colloc.mp4"></video>
+<video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/disc_quad.mp4"></video>
+<video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/disc_ops.mp4"></video>
+<video class="fragment" data-fragment-index="6" muted playsinline preload="auto" src="videos/disc_space.mp4"></video>
+:::
+
+## Solving $10^9$ unknowns
+
+::: {.r-stack}
+<video data-autoplay muted playsinline preload="auto" src="videos/solve_load.mp4"></video>
+<video class="fragment" data-fragment-index="1" muted playsinline preload="auto" src="videos/solve_free.mp4"></video>
+<video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/solve_slow.mp4"></video>
+<video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/solve_pre.mp4"></video>
+<video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/solve_sweep.mp4"></video>
+<video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/solve_vjp.mp4"></video>
+<video class="fragment" data-fragment-index="6" muted playsinline preload="auto" src="videos/solve_grad.mp4"></video>
+:::
+
+## jax-sbgeom → jax-sn in code
+
+::: {.sbg-code .sbg-chain}
+```{.python code-line-numbers="|14-16|18-24"}
+plasma = FluxSurfaceNormalExtendedNoPhi.from_hdf5("helias5.h5")             # VMEC Fourier surface
+
+class Blanket(eqx.Module):
+    plasma : FluxSurfaceNormalExtendedNoPhi
+    c_bz   : jnp.ndarray                       # breeding zone thickness: (10, 10) periodic B-spline coefficients
+    d      : jnp.ndarray                       # first wall, shield, vessel thickness (m)
+
+    def surface(self):                         # the layers' outer sides at s = 2, 3, 4, 5
+        bz = periodic_bspline_2d_vec(theta, phi, self.c_bz, 3, 3, period_phi=2 * jnp.pi / self.plasma.nfp)
+        t  = jnp.stack(jnp.broadcast_arrays(self.d[0], bz, self.d[1], self.d[2]))          # thickness of each layer
+        return FluxSurfaceExtendedDistanceMatrix(self.plasma, jnp.cumsum(t, axis=0))
+
+blanket = Blanket(plasma, c_bz=jnp.full((10, 10), 0.5, dtype=float), d=jnp.array([0.1, 0.3, 0.2]))
+vertices, connectivity = mesh_tetrahedra(blanket.surface(), s_layers, extent, 40, 60)       # jax-sbgeom
+builder = MultiGroupBuilder(vertices, connectivity, BasixLagrangianSimplex(degree=1, dimension=3),  # jax-sn
+                            cross_sections, create_tn_quadrature_set(3), strategy)
+
+def tritium_breeding(blanket):
+    vertices, _ = mesh_tetrahedra(blanket.surface(), s_layers, extent, 40, 60)   # same mesh, vertices moved
+    mgop = builder.updated(vertices=vertices).multi_group_operator              # operators on the new mesh
+    psi  = solve_multigroup_operator_rhs(mgop, source, solver, chain).value      # matrix-free: sweeps
+    return tritium_breeding_ratio(psi, mgop)
+
+grads = eqx.filter_grad(tritium_breeding)(blanket)                              # one extra solve: reversed sweeps
+```
+:::
+
+## Benchmark: HELIAS5
+
+::: {.bench-wide}
+![](figures/thesis/fig_8_tor_pol_flux.png)
+
+[jax-sn]{.bench-lab style="left: 30px"}
+[OpenMC]{.bench-lab style="left: 900px"}
+:::
+
+::: {.bench-stats .fragment fragment-index=1}
+[difference to OpenMC]{.lead}
+[[0.2 %]{.num} tritium breeding]{.stat}
+[[10 %]{.num} edge fast flux [(OpenMC noise: 7 %)]{.note}]{.stat}
+:::
+
+## Benchmark: SQuID
+
+::: {.bench-left}
+![](figures/thesis/fig_16_squid_3d_coil_flux.png)
+:::
+
+::: {.bench-right .fragment fragment-index=1}
+![](figures/squid_coils_36.svg)
+:::
+
+::: {.bench-stats .fragment fragment-index=1}
+[difference to OpenMC]{.lead}
+[[0.1 %]{.num} tritium breeding]{.stat}
+[[11–14 %]{.num} edge fast flux]{.stat}
+:::
+
+## Cost & comparison to Monte-Carlo
+
+::: {.cost-text .fragment fragment-index=1}
+[Layered blanket, ~10⁶ elements]{.req-tag}
+
+- **Compute:** ~minutes on one GPU
+- **Memory:** tens of GB
+- **Gradient:** one more solve, for any number of design variables
+:::
+
+::: {.cost-mc .fragment fragment-index=2}
+[SQuID on the same CPUs]{.req-tag}
+
+|  | jax-sn | OpenMC |
+|:--|--:|--:|
+| Compute | **23 CPU-h** | 720 CPU-h |
+| Memory | 50 GB | **1.2 GB** |
+| Gradient | **+1 solve** | — |
+:::
+
+::: {.mc-cmp}
+[Compared to Monte Carlo]{.req-tag .fragment fragment-index=3}
+
+::: {.mc-row .worse .fragment fragment-index=3}
+[−]{.mc-mark} [Accuracy]{.what} [lower by construction: energy, angle and space are discretised]{.why}
+:::
+::: {.mc-row .mixed .fragment fragment-index=4}
+[±]{.mc-mark} [Cost]{.what} [lower today, but GPU Monte Carlo and automated variance reduction are catching up; more memory]{.why}
+:::
+::: {.mc-row .better .fragment fragment-index=5}
+[+]{.mc-mark} [Gradients]{.what} [one extra solve for any number of parameters; not on the horizon for Monte Carlo]{.why}
+:::
+:::
+
+::: {.cost-when .fragment fragment-index=6}
+::: {.when-cards}
+::: {.when-card .yes}
+**Deterministic**
+
+for analyses that need gradients (optimisation, UQ)
+:::
+::: {.when-card .no}
+**Monte Carlo**
+
+for straight analysis
+:::
+:::
+:::
+
+## Gradient-based blanket design optimisation
+
+::: {.opt-prob}
+$\min_{\boldsymbol\theta}\; \big\| d(\boldsymbol\theta) / d_\text{available} \big\|_p \quad \text{s.t.} \quad \text{TBR} \ge 1.2, \;\; \phi_\text{fast} \le 10^{14}\,\text{m}^{-2}\text{s}^{-1}$
+:::
+
+```{=html}
+<div class="opt-figs r-stack">
+  <img class="fragment fade-out" data-fragment-index="1" src="figures/thesis/fig_7_available_space.png" alt="">
+  <video class="fragment fade-in-then-out" data-fragment-index="1" muted playsinline preload="auto" src="videos/blanket_thickness.mp4"></video>
+  <img class="fragment fade-in-then-out tall" data-fragment-index="2" src="figures/blanket_zoom.svg" alt="">
+  <img class="fragment" data-fragment-index="3" src="figures/thesis/fig_9_fast_flux.png" alt="">
+</div>
+```
+
+::: {.opt-stats .r-stack}
+::: {.opt-param .fragment .fade-out fragment-index=1}
+[Parametrised]{.req-tag} breeding-zone and shield thickness as periodic B-splines: [200]{.hl} parameters,
+[1 + 2]{.hl} solves per gradient step
+:::
+::: {.bench-stats .fragment fragment-index=3}
+[OpenMC check]{.lead}
+[[1.200]{.num} TBR (target 1.2)]{.stat}
+[[≤ 20 %]{.num} above the fast-flux limit]{.stat}
+[[−13 cm]{.num} where space is tightest]{.stat}
+:::
+:::
+
+## Part II: Conclusions {.hl-models}
+
+```{=html}
+<div class="shrink shrunk">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video data-autoplay muted playsinline preload="auto" src="videos/integrated_models.mp4"></video>
+</div>
+</div>
+<div class="fig-lab" style="left: 1027px; top: 560px;">\(\class{eq-schema}{\boldsymbol\theta} \in \mathbb{R}^n\)</div>
+<div class="fig-lab" style="left: 1871px; top: 572px; transform: translateX(-72%);">\([\class{eq-models}{f}, \class{eq-models}{g}, \class{eq-models}{h}] \in \mathbb{R}^m\)</div>
+```
+
+::: {.req-prob}
+[Design problem]{.req-tag}
+
+$\class{eq-integration}{\min_{\class{eq-schema}{\boldsymbol\theta}}}\; \class{eq-models}{f}(\class{eq-schema}{\boldsymbol\theta}) \;\; \text{subject to} \;\; \class{eq-models}{g}(\class{eq-schema}{\boldsymbol\theta}) \le 0,\; \class{eq-models}{h}(\class{eq-schema}{\boldsymbol\theta}) = 0$
+:::
+
+::: {.req-list}
+[Components]{.req-tag}
+
+::: {.c-done}
+**1 · Schema & parametrisation** [Part I]{.part-tag} [~]{.req-check .partly}
+:::
+::: {.c-done}
+**2 · Neutronics** [Part II]{.part-tag} [~]{.req-check .partly}
+:::
+::: {.c-todo}
+**3 · Integration** [Part III]{.part-tag}
+:::
+:::
+
+::: {.req-cross}
+[Requirements]{.req-tag}
+
+::: {.req-item}
+**Efficiently differentiable [✓]{.req-check .fragment fragment-index=1}**
+[– one extra solve per gradient]{.req-note .fragment fragment-index=1}
+:::
+::: {.req-item}
+**Medium fidelity [~]{.req-check .partly .fragment fragment-index=2}**
+[– only validated on layered blankets]{.req-note .fragment fragment-index=2}
+:::
+::: {.req-item}
+**Flexible [✓]{.req-check .fragment fragment-index=3}**
+[– unstructured meshes]{.req-note .fragment fragment-index=3}
+:::
+:::
+
+# Part III — Integration {background-color="white"}
+
+## Integrated analysis
+
+```{=html}
+<div class="fragment shrink p3-shrink" data-fragment-index="3">
+<div class="r-stack">
+  <img class="still" src="figures/integrated_design_last.png" alt="">
+  <video class="fragment" data-fragment-index="1" muted playsinline preload="auto" src="videos/dep_open.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/need_models.mp4"></video>
+  <video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/need_pb.mp4"></video>
+</div>
+</div>
+<div class="p3-proc-code p3-code">
+<div class="fragment" data-fragment-index="3">
+<div class="p3-cardlab">one loop <span class="p3-mark partly">flexible ~</span> <span class="p3-mark no">efficient ✗</span></div>
+<pre><span class="kw">def</span> <span class="fu">F</span>(theta):
+    s.theta = theta
+<span class="p3-loop">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fu">range</span>(<span class="st">10</span>):                  </span>
+<span class="p3-loop">        <span class="fu">geometry</span>(s); <span class="fu">current</span>(s); <span class="fu">mhd</span>(s); <span class="fu">bootstrap</span>(s)</span>
+<span class="p3-loop">        <span class="fu">fusion</span>(s); <span class="fu">wall_load</span>(s); <span class="fu">shield</span>(s); <span class="fu">magnet</span>(s); <span class="fu">cost</span>(s)</span>
+<span class="p3-new ok"><span class="p3-loop">        <span class="fu">power_balance</span>(s)                        </span>
+</span><span class="p3-loop">        <span class="kw">if</span> <span class="co">nothing changed</span>: <span class="kw">return</span> s.f, s.g     </span>
+    <span class="kw">raise</span> <span class="fu">RuntimeError</span>(<span class="st">"not converged"</span>)</pre>
+</div>
+<div class="fragment" data-fragment-index="4">
+<div class="p3-cardlab">chosen by hand <span class="p3-mark no">flexible ✗</span> <span class="p3-mark partly">efficient ~</span></div>
+<pre class="p3-b1"><span class="kw">def</span> <span class="fu">F</span>(theta):
+    s.theta = theta
+    <span class="fu">geometry</span>(s)
+<span class="p3-loop">    <span class="kw">while</span> <span class="kw">not</span> <span class="fu">converged</span>(s):    <span class="co"># known by hand</span></span>
+<span class="p3-loop">        <span class="fu">current</span>(s); <span class="fu">mhd</span>(s); <span class="fu">bootstrap</span>(s)    </span>
+<span class="p3-new bad">    <span class="fu">power_balance</span>(s)          <span class="co"># where? does the loop grow?</span>
+</span>    <span class="fu">fusion</span>(s); <span class="fu">wall_load</span>(s); <span class="fu">shield</span>(s); <span class="fu">magnet</span>(s); <span class="fu">cost</span>(s)
+    <span class="kw">return</span> s.f, s.g</pre>
+<pre class="p3-b2"><span class="kw">def</span> <span class="fu">F</span>(theta):
+    s.theta = theta
+    <span class="fu">geometry</span>(s)
+<span class="p3-loop">    <span class="kw">while</span> <span class="kw">not</span> <span class="fu">converged</span>(s):    <span class="co"># grown by hand</span></span>
+<span class="p3-loop">        <span class="fu">current</span>(s); <span class="fu">mhd</span>(s); <span class="fu">bootstrap</span>(s)    </span>
+<span class="p3-loop p3-grow">        <span class="fu">fusion</span>(s); <span class="fu">power_balance</span>(s)        </span>
+    <span class="fu">wall_load</span>(s); <span class="fu">shield</span>(s); <span class="fu">magnet</span>(s); <span class="fu">cost</span>(s)
+    <span class="kw">return</span> s.f, s.g</pre>
+</div>
+</div>
+<span class="fragment p3-st5" data-fragment-index="5"></span>
+<span class="fragment p3-st6" data-fragment-index="6"></span>
+```
+
+::: {.over-video .p3-ov .p3-req}
+[[Required]{.p3-tag} $\class{p3-F}{F}(\boldsymbol\theta) = (f, g)$]{.fragment fragment-index=1}
+
+[[Given]{.p3-tag} separate models]{.fragment fragment-index=2}
+:::
+
+::: {.p3-concl .tbox .fragment fragment-index=7}
+**Coordinating models by hand does not scale**
+:::
+
+## Multidisciplinary Design Analysis and Optimisation
+
+::: {.p3-mdao}
+A whole field for design optimisation (aerospace):
+
+- Explicit model dependencies & visualizations thereof
+- Architectures: how to resolve inter-model dependencies inside an optimiser
+- Frameworks for gradient-based design optimisation: OpenMDAO (NASA), GEMSEO (IRT), KADMOS (TU Delft)
+- Fusion has not used these techniques
+
+:::
+
+```{=html}
+<table class="p3-sota fragment">
+<thead><tr><th></th><th>Flexible (coordination)</th><th>Flexible (architectures)</th><th>Gradients</th><th>Efficient</th></tr></thead>
+<tbody>
+<tr><th>OpenMDAO</th><td class="n">✗</td><td class="p">~<small>by hand</small></td><td class="y">✓</td><td class="p">~<small>Python orchestration</small></td></tr>
+<tr><th>GEMSEO</th><td class="y">✓</td><td class="p">~<small>presets</small></td><td class="y">✓</td><td class="p">~<small>Python orchestration</small></td></tr>
+<tr><th>AGILE / KADMOS</th><td class="y">✓</td><td class="p">~<small>presets</small></td><td class="p">~<small>via execution layer</small></td><td class="n">✗<small>file-based</small></td></tr>
+</tbody>
+</table>
+```
+
+::: {.p3-cottax .tbox .blue .fragment}
+![](figures/logos/cottax-logo.svg){.p3-cottax-logo}
+[Models as pure functions → graph and graph operations → compiled to JAX]{.p3-cottax-txt}
+:::
+
+## Pure functions
+
+```{=html}
+<div class="r-stack">
+  <video class="fragment play-on-click" data-fragment-index="1" muted playsinline preload="auto" src="videos/io_declare.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/io_connect.mp4"></video>
+  <video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/io_arrange.mp4"></video>
+  <video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/io_graph.mp4"></video>
+  <video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/io_n2.mp4"></video>
+  <video class="fragment" data-fragment-index="6" muted playsinline preload="auto" src="videos/io_scc.mp4"></video>
+</div>
+```
+
+```{=html}
+<div class="p3-arch-code p3-decl-code fragment" data-fragment-index="1">
+<pre><span class="new"><span class="fn">@function</span>(&quot;I_p&quot;)</span>            <span class="c"># what it writes</span>
+<span class="k">def</span> <span class="md">Current</span>(<span class="new">I_cd, f_bs</span>):    <span class="c"># what it reads</span>
+    <span class="k">return</span> I_cd / (1 - f_bs)</pre>
+</div>
+```
+
+## Architectures
+
+```{=html}
+<div class="r-stack">
+  <video class="fragment play-on-click" data-fragment-index="1" muted playsinline preload="auto" src="videos/rec_cut.mp4"></video>
+  <video class="fragment" data-fragment-index="2" muted playsinline preload="auto" src="videos/rec_mdf.mp4"></video>
+  <video class="fragment" data-fragment-index="3" muted playsinline preload="auto" src="videos/rec_dup.mp4"></video>
+  <video class="fragment" data-fragment-index="4" muted playsinline preload="auto" src="videos/rec_j.mp4"></video>
+  <video class="fragment" data-fragment-index="5" muted playsinline preload="auto" src="videos/rec_remove.mp4"></video>
+  <video class="fragment" data-fragment-index="6" muted playsinline preload="auto" src="videos/rec_rate.mp4"></video>
+</div>
+```
+
+```{=html}
+<div class="p3-arch-code">
+<pre class="fragment fade-in-then-out" data-fragment-index="1">declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span>)
+study    = declared + <span class="new"><span class="fn">mda</span>()</span>             <span class="c"># cut every loop, close it with a fixed point</span></pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="2"><span class="new">opt      = <span class="fn">optimise</span>(design={&quot;R&quot;: (5, 10)}, minimise=<span class="md">Cost</span>)</span>
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span><span class="new">, opt</span>)
+study    = declared + <span class="new"><span class="fn">mdf</span>(opt)</span></pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="3">opt      = <span class="fn">optimise</span>(design={&quot;R&quot;: (5, 10)}, minimise=<span class="md">Cost</span>)
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span>, opt)
+<span class="fn">mdf</span>      = declared + <span class="fn">mdf</span>(opt)
+<span class="fn">sand</span>     = declared + <span class="new"><span class="fn">sand</span>(opt)</span></pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="4">opt      = <span class="fn">optimise</span>(design={<span class="new">&quot;j&quot;: (0.5, 2)</span>}, minimise=<span class="md">Cost</span>)
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="md">PowerBalance</span>, …, <span class="md">Cost</span>, opt)
+study    = declared + <span class="fn">mdf</span>(opt)</pre>
+<pre class="fragment fade-in-then-out" data-fragment-index="5">opt      = <span class="fn">optimise</span>(design={&quot;j&quot;: (0.5, 2)}, minimise=<span class="md">Cost</span>)
+declared = <span class="fn">declare</span>(<span class="md">Geometry</span>, <span class="md">Current</span>, …, <span class="del"><span class="md">PowerBalance</span></span>, …, <span class="md">Cost</span>, opt)
+study    = declared + <span class="fn">mdf</span>(opt)</pre>
+<pre class="fragment fade-in" data-fragment-index="6"><span class="new"><span class="fn">@rate</span>(&quot;T&quot;, initial=&quot;T(0)&quot;, span=&quot;t_s&quot;)</span>    <span class="c"># was @function(&quot;T&quot;)</span>
+<span class="k">def</span> <span class="md">PowerBalance</span>(P_fus, I_p): …           <span class="c"># returns dT/dt</span>
+study    = declared + <span class="fn">mdf</span>(opt)            <span class="c"># unchanged</span></pre>
+</div>
+```
+
+::: {.over-video .p3-ov}
+[Cut: models acyclic]{.fragment .fade-in-then-out fragment-index=1}
+
+[An optimiser over $R$]{.fragment .fade-in-then-out fragment-index=2}
+
+[An optimiser over $R$]{.fragment .fade-in-then-out fragment-index=3}
+
+[Another design variable, $j$]{.fragment .fade-in-then-out fragment-index=4}
+
+[Removal of a model]{.fragment .fade-in-then-out fragment-index=5}
+
+[ODE integrator of rate $\dot T$]{.fragment fragment-index=6}
+:::
+
+## cottax structure
+
+::: {.p3-layers}
+![](figures/part3/cottax_layers.svg){.p3-layers-fig}
+
+::: {.p3-layers-text}
+::: {.fragment fragment-index=1}
+**core** [– the graph: mathematical checks & graph ops]{.p3-lw}
+:::
+::: {.fragment fragment-index=2}
+**consumers** [– what is done with a graph]{.p3-lw}
+:::
+::: {.fragment fragment-index=3}
+**types plug in** [– conditions (algebraic, ode) and data (pytree) implement interface]{.p3-lw}
+:::
+::: {.fragment fragment-index=4}
+**JAX** [– one way to execute it, not the framework]{.p3-lw}
+:::
+:::
+:::
+
+## cottax in code
+
+::: {#p3-cx}
+```{.python code-line-numbers="|4-6|10-12|14-15"}
+import cottax.assemblies.jax as cx
+flat = cx.flat
+
+@flat.function("I_p")          # what it writes
+def Current(I_cd, f_bs):       # what it reads
+    return I_cd / (1 - f_bs)
+
+# ... Geometry, MHD, Bootstrap, Fusion, PowerBalance, WallLoad, Shield, Magnet, Cost
+
+opt = flat.optimise(design={"R": (5, 10)}, minimise=Cost)
+declared = flat.declare(Geometry, Current, MHD, Bootstrap, Fusion, PowerBalance,
+                        WallLoad, Shield, Magnet, Cost, opt)
+
+study = declared + flat.mdf(opt) + flat.drive(cx.ScipyMinimize(), cx.Picard())
+result = flat.run(study, read_from={cx.Start: guesses})
+```
+
+```{=html}
+<div class="p3-cx-lab fragment" data-fragment-index="0" style="top: 93px; height: 145px;">Model wiring</div>
+<div class="p3-cx-lab fragment" data-fragment-index="1" style="top: 267px; height: 87px;">Declaring the analysis</div>
+<div class="p3-cx-lab fragment" data-fragment-index="2" style="top: 383px; height: 58px;">Running</div>
+<script>  // the line-highlight steps take indices 0, 1, 2 only if the code element has one (Quarto puts it on the div)
+  document.querySelector('#p3-cx pre code').setAttribute('data-fragment-index', '0');
+</script>
+```
+:::
+
+```{=html}
+<div class="fragment p3-jx" data-fragment-index="3">
+<div class="p3-jx-title">Traced by JAX: compiled & differentiable & exact same as manual ordering</div>
+<div class="p3-jx-cols">
+  <div class="p3-jx-col">
+    <div class="p3-jx-head"><code>flat.mdf(opt)</code></div>
+<pre>{ lambda ; gd ge gf gg gh gi gj gk. let
+  gq:<span class="jh">f64[1]</span> _ = pure_callback[…] gd ge … gl gp  <span class="jc"># optimiser: R</span>
+  gt = mul gs gd                    <span class="jc"># Geometry</span>
+  gu = add gs gd
+  gv = div gd gs
+  _ gw gx _ _ _ = <span class="jh">jit[name=fixed_point jaxpr={…}]</span> gj gk gf gg gv gt
+                                    <span class="jc"># the plasma loop, solved inside</span>
+  iy = sub 1.0 gw                   <span class="jc"># Current</span>
+  iz = div gf iy
+  ⋮
+  jv = integer_pow[y=2] ju          <span class="jc"># Cost</span>
+  jw = add jq jv
+  in (…) }</pre>
+  </div>
+  <div class="p3-jx-col">
+    <div class="p3-jx-head"><code>flat.sand(opt)</code></div>
+<pre>{ lambda ; a b c d e f g h. let
+  x:<span class="jh">f64[3]</span> _ = pure_callback[…] a b c d e l w  <span class="jc"># optimiser: R, both copies</span>
+  be = mul bb a                     <span class="jc"># Geometry</span>
+  bf = add bb a
+  bg = div a bb
+                                    <span class="jc"># no loop: the copies are unknowns</span>
+
+  bh = sub 1.0 bc                   <span class="jc"># Current</span>
+  bi = div c bh
+  ⋮
+  ce = integer_pow[y=2] cd          <span class="jc"># Cost</span>
+  cf = add bz ce
+  in (…) }</pre>
+  </div>
+</div>
+</div>
+<div class="fragment p3-nonjax" data-fragment-index="4"><b>Not JAX?</b> a <code>jax.pure_callback</code>
++ a custom derivative rule: the code's own adjoint (custom VJP) where it has one, else finite differences (n + 1 calls)</div>
+```
+
+## Tokamak PROCESS {#process-stepper .p3-stepper}
+
+<iframe class="p3-step-frame" data-src="figures/process_steps/process_steps_tokamak.html"></iframe>
+
+## Stellarator PROCESS {#process-stepper-coupled .p3-stepper}
+
+<iframe class="p3-step-frame" data-src="figures/process_steps/process_steps_helias_coupled.html"></iframe>
+
+## PROCESS on cottax: numbers
+
+```{=html}
+<table class="p3-bench">
+  <thead>
+  <tr><th rowspan="2" class="nm">PROCESS reference case</th><th rowspan="2"><i>n</i></th><th rowspan="2">nodes</th>
+      <th colspan="2">one evaluation (ms)</th><th colspan="2">one Jacobian (ms)</th><th colspan="2">whole optimisation</th></tr>
+  <tr class="sub"><th>cottax</th><th>PROCESS</th><th>cottax</th><th>PROCESS</th><th>cottax</th><th>PROCESS</th></tr>
+  </thead>
+  <tbody>
+  <tr><td class="nm">Stellarator </td><td>8</td><td>122</td>
+      <td class="us">0.24</td><td class="was">41</td><td class="us">0.51</td><td class="was">1100</td>
+      <td class="us">290 ms <span class="arm">SAND</span></td><td class="was">180 s</td></tr>
+  <tr><td class="nm">Tokamak </td><td>19</td><td>178</td>
+      <td class="us">1.1</td><td class="was">27</td><td class="us">4.8</td><td class="was">1800</td>
+      <td class="us">270 ms <span class="arm">MDF</span></td><td class="was">49 s</td></tr>
+  </tbody>
+</table>
+<div class="fragment p3-batch"><b>Batched</b> on one GPU (H100): 500k consistent analyses & Jacobians of the stellarator per second
+```
+
+## Part III: Conclusions
+
+::: {.p3-concl3}
+![](figures/logos/cottax-logo.svg){.c3-logo}
+
+::: {.c3-steps}
+- Flexible graph-based MDAO framework that can run in JAX
+- Executability checks
+- Reconfiguration
+
+::: {.fragment fragment-index=1}
+[1]{.c3-n} **Declare** [– models with explicit I/O & requirements]{.c3-what}
+:::
+::: {.fragment fragment-index=2}
+[2]{.c3-n} **Architecture** [– through graph operations (presets and custom) ]{.c3-what}
+:::
+::: {.fragment fragment-index=3}
+[3]{.c3-n} **Compile ** [– one JAX function: transformable, differentiable, batched, CPU or GPU]{.c3-what}
+:::
+:::
+::: {.c3-outlook .fragment fragment-index=5}
+[Outlook]{.req-tag}
+
+**MBSE** [– from and to e.g. SysML/ESL]{.c3-what}
+
+**Control** [– supervisory/optimal control]{.c3-what}
+
+**Backends** [– Julia/OpenMDAO/C/distributed]{.c3-what}
+
+**Stellarator Optimization** [– coupled to PROCESS (sort of done)]{.c3-what}
+
+:::
+:::
+
+## Conclusions
+
+::: {.cc-row}
+::: {.cc-card .fragment fragment-index=1}
+[Part I]{.part-tag}
+
+[jax-sbgeom]{.cc-name}
+
+[Parametric stellarator geometry]{.cc-what}
+
+- Coils & blanket layers
+- Differentiable end to end
+- Reparametrizable
+
+![](figures/geometry_mesh.png){.cc-fig fig-alt="coils and blanket mesh (jax-sbgeom)"}
+:::
+::: {.cc-card .fragment fragment-index=2}
+[Part II]{.part-tag}
+
+[jax-sn]{.cc-name}
+
+[Deterministic neutronics]{.cc-what}
+
+- Full discretisation of 6D equation
+- Benchmarked on HELIAS5 and SQuID: faster but more memory
+- Adjoint method for cheap gradients
+- Used for blanket optimization
+
+![](figures/squid_3d_crop.png){.cc-fig fig-alt="SQuID: neutron flux on blanket and coils (jax-sn)"}
+:::
+
+::: {.cc-card .fragment fragment-index=3}
+[Part III]{.part-tag}
+
+[cottax]{.cc-name}
+
+[Integration as graph operations]{.cc-what}
+
+- Declared models with I/O & requirements
+- Flexible reconfiguration
+- Fast execution option through JAX
+- PROCESS rewritten
+
+![](figures/part3/process_tok_b.svg){.cc-fig fig-alt="PROCESS as a sorted graph: three small loops"}
+:::
+:::
+

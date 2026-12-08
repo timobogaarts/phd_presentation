@@ -1,0 +1,17 @@
+<script>
+// Animation videos span the full window width without being scaled: the box keeps the slide's
+// video height (936 on the 1920 x 1080 deck) and widens to the window, and object-fit: cover crops the spare sides of
+// the 2304 x 936 render (anim/style.py). Wider than the render itself, white bars take over.
+// Only sets --bleed-w; custom.scss derives the box's width and centring margin from it.
+window.addEventListener('load', () => {
+  const H = 936, RENDER = 2304 / 936;
+  const bleed = () => {
+    const W = Reveal.getConfig().width;
+    const w = Math.min(Math.max(W, window.innerWidth / Reveal.getScale()), H * RENDER);
+    document.documentElement.style.setProperty('--bleed-w', w + 'px');
+  };
+  bleed();
+  Reveal.on('resize', bleed);
+  Reveal.on('ready', bleed);
+});
+</script>

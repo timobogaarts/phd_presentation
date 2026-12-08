@@ -1,0 +1,11 @@
+<script>
+// Re-rendered clips keep their file names, and Chrome's media cache keeps serving the old ones
+// even after a normal reload. A per-load query string makes every page load fetch the current
+// files (local files, so the cost is nil). Runs as the body is parsed, before the videos load much.
+(() => {
+  const v = Date.now();
+  document.querySelectorAll('.reveal video[src]').forEach(el => {
+    el.src = el.getAttribute('src').split('?')[0] + '?v=' + v;
+  });
+})();
+</script>
